@@ -1,0 +1,148 @@
+{
+  "ocr_provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+  "baseline_misses": [
+    {
+      "file": "form-16-low-quality.pdf",
+      "field": "taxable_salary",
+      "expected": "839600.00",
+      "ocr_value": null,
+      "field_reason": "LABEL_NOT_FOUND",
+      "source_count": 0,
+      "clean_native_value": "839600.00",
+      "clean_native_matches": true,
+      "page_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "file": "ais-low-quality.pdf",
+      "field": "financial_year",
+      "expected": "2025-26",
+      "ocr_value": null,
+      "field_reason": "LABEL_NOT_FOUND",
+      "source_count": 0,
+      "clean_native_value": "2025-26",
+      "clean_native_matches": true,
+      "page_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "file": "interest-certificate-low-quality.pdf",
+      "field": "financial_year",
+      "expected": "2025-26",
+      "ocr_value": null,
+      "field_reason": "LABEL_NOT_FOUND",
+      "source_count": 0,
+      "clean_native_value": "2025-26",
+      "clean_native_matches": true,
+      "page_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "file": "bank-statement-low-quality.pdf",
+      "field": "financial_year",
+      "expected": "2025-26",
+      "ocr_value": null,
+      "field_reason": "LABEL_NOT_FOUND",
+      "source_count": 0,
+      "clean_native_value": "2025-26",
+      "clean_native_matches": true,
+      "page_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "file": "turnover-summary-low-quality.pdf",
+      "field": "financial_year",
+      "expected": "2025-26",
+      "ocr_value": null,
+      "field_reason": "LABEL_NOT_FOUND",
+      "source_count": 0,
+      "clean_native_value": "2025-26",
+      "clean_native_matches": true,
+      "page_status": [
+        "SUCCESS"
+      ]
+    }
+  ],
+  "bank_layout_probes": [
+    {
+      "pdf": "train/India_Bank_Statement_Digital_Type1/00001.pdf",
+      "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+      "kind": "BANK_STATEMENT",
+      "status": "NATIVE_EXTRACTED",
+      "issues": [
+        "UNCONFIRMED_PERIOD"
+      ],
+      "duration_ms": 1465.27,
+      "page_status": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "field_candidates": []
+    },
+    {
+      "pdf": "train/India_Bank_Statement_Digital_Type2/00001.pdf",
+      "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+      "kind": "BANK_STATEMENT",
+      "status": "NATIVE_EXTRACTED",
+      "issues": [
+        "UNCONFIRMED_PERIOD"
+      ],
+      "duration_ms": 1451.65,
+      "page_status": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "field_candidates": []
+    },
+    {
+      "pdf": "train/India_Bank_Statement_Scanned_Type1/00001.pdf",
+      "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+      "kind": "BANK_STATEMENT",
+      "status": "OCR_EXTRACTED",
+      "issues": [
+        "UNCONFIRMED_PERIOD"
+      ],
+      "duration_ms": 41682.31,
+      "page_status": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "field_candidates": []
+    },
+    {
+      "pdf": "train/India_Bank_Statement_Scanned_Type2/00001.pdf",
+      "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+      "kind": "BANK_STATEMENT",
+      "status": "OCR_EXTRACTED",
+      "issues": [
+        "UNCONFIRMED_PERIOD"
+      ],
+      "duration_ms": 40148.79,
+      "page_status": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "field_candidates": []
+    }
+  ]
+}

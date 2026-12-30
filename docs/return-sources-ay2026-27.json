@@ -1,0 +1,17 @@
+{
+  "assessment_year": "2026-27",
+  "mapping_version": "ay2026-27-return-v2",
+  "retrieved_on": "2026-12-30",
+  "sources": [
+    {"id":"NOTIFIED_FORMS","authority":"CBDT","version":"Notification 45/2026","published":"2026-03-30","effective":"2026-03-31","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf","verified_use":"ITR-1 and ITR-4 form and schedule scope"},
+    {"id":"ITR1_SCHEMA","authority":"Income Tax Department","version":"1.1","published":"2026-06-30","local_filename":"ITR-1.json","sha256":"6a0ef9f64065431879dcc724869d8455a640bcf11279d1818eb19f11448ce763","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/ITR-1_2026_Main_V1.1.json","verified_use":"Draft 4 mapped field validation"},
+    {"id":"ITR4_SCHEMA","authority":"Income Tax Department","version":"1.1","published":"2026-06-30","local_filename":"ITR-4.json","sha256":"5e9af50083ad92faa684a02ae51693189b43df16b92c1da5a184026fc5cdc2ac","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/ITR-4_2026_Main_V1.1.json","verified_use":"Draft 4 mapped field validation"},
+    {"id":"ITR1_VALIDATION","authority":"CBDT","version":"1.0","published":"2026-05-15","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf","verified_use":"Supported income, tax, credit and declaration checks"},
+    {"id":"ITR4_VALIDATION","authority":"CBDT","version":"1.0","published":"2026-05-15","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202026-27.pdf","verified_use":"Supported income, tax, Schedule BP and payment checks"},
+    {"id":"ITR1_INSTRUCTIONS","authority":"Income Tax Department","version":null,"published":null,"url":"https://www.incometax.gov.in/iec/foportal/newdownloads/itr/itr-UM","verified_use":"Form sections and preparation workflow"},
+    {"id":"ITR4_INSTRUCTIONS","authority":"Income Tax Department","version":null,"published":null,"url":"https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-4/itr-4-UM","verified_use":"Form sections, financial disclosures and preparation workflow"},
+    {"id":"OFFLINE_UTILITY","authority":"Income Tax Department","version":"Windows 1.2.6","published":"2026-12-22","sha256":"c236b447ad4702f760337da24fc295d2c4c32db46f4bbe23b25928cdbee45874","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/ITDe-Filing-2026-Setup-1.2.6.zip","verified_use":"Archive inspected. End-to-end return validation pending."},
+    {"id":"ITR1_EXCEL","authority":"Income Tax Department","version":"1.2","published":"2026-07-31","sha256":"1bbcdc4e7c73d385591bfff812c5fcc9709d5856313df8c1b1547521f288588c","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/ITR1_AY_26-27_V1.2.zip","verified_use":"Selected formula components with macros disabled"},
+    {"id":"ITR4_EXCEL","authority":"Income Tax Department","version":"1.2","published":"2026-09-01","sha256":"8d3bdd230ae0e38cd6f79227e3d0aad3522d34580df3b51027cebb516fc436c0","url":"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/ITR4_AY_26-27_V1.2.zip","verified_use":"Selected formula components with macros disabled"}
+  ]
+}

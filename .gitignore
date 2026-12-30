@@ -1,0 +1,7 @@
+.venv/
+.uv-cache/
+.uv-python/
+.velora-dev/
+__pycache__/
+*.py[cod]
+.env
