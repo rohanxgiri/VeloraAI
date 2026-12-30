@@ -24,8 +24,10 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 REGISTRATION_ENV = "VELORA_ITD_SOFTWARE_REGISTRATION"
 DIGEST_PLACEHOLDER = "-"
-# Identifiers observed in the official ITD v1.2 Excel utilities. They identify ITD's software.
-OFFICIAL_UTILITY_IDS = frozenset({"SW90002425", "SW90002526"})
+# Identifiers in the official ITD v1.2 Excel utilities (EfilingCommon and GenerateJSON modules,
+# read statically on 31 December 2026). SW90002627 is the active AY 2026-27 value. The others
+# appear as earlier values in comments. All identify ITD's own software.
+OFFICIAL_UTILITY_IDS = frozenset({"SW90002627", "SW90002526", "SW90002425", "SW90002324"})
 FORM_DESCRIPTIONS = {
     # Text used by the official ITD ERI API specification sample (v1.1, 2021) for ITR-1.
     "ITR-1": "For Indls having Income from Salary, Pension, family pension and Interest",

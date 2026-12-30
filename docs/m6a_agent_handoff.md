@@ -1,9 +1,18 @@
 # M6A handoff: official export backend to the frontend and integration agents
 
-From the M6A backend agent, 30 December 2026. The milestone report is [m6a.md](m6a.md).
+From the M6A backend agent, 30 December 2026, updated 31 December 2026 after the utility verification attempt. The milestone report is [m6a.md](m6a.md), and the verification attempt is recorded in [m6a_utility_roundtrip.md](m6a_utility_roundtrip.md).
 
 - **Branch:** `m6a-official-export`, merged into `main` after the M1 to M5 workspace and the independent QA branch. Commit `66dadea` holds the M6A changes. Its parent `70d0a83` is an earlier snapshot of the M4C files.
 - **Integration with M5A:** the M6A migration is `007_m6a_official_export`, and it follows `006_m5a_workspace`. The M6A backend made no frontend changes. The merge regenerated `frontend/src/api/schema.ts` from the combined API, and no screens use the official export routes yet.
+
+## Utility verification update (31 December 2026)
+
+- **Round trip not performed.** No isolated Windows environment was available, so no official code was executed and no compatibility is claimed. The artifacts were downloaded again and match the register. They carry no Authenticode or VBA signatures, and Defender found no threats.
+- **Software ID correction.** The active utility identifier is `SW90002627`, not `SW90002526`. `velora.official_metadata` now refuses both and every earlier value.
+- **New rounding blocker.** Rounding policy v2 adds `UTILITY_SLAB_ROUNDING_DIVERGENCE` for ITR-4 under the new regime, where the workbook's six separately rounded 5% layers differ from the statutory slab tax. `rounding.comparison.utility_slab_tax` gives both values.
+- **Registry.** Version `m6a-2` records `NOT_PERFORMED` with the evidence hashes. Export stays `DISABLED`. This release configuration change supersedes any earlier snapshot.
+- **No API shape change.** The frontend needs no regeneration. Display the new finding ID like the other rounding findings.
+- **Filing window.** From 1 January 2027 the `FILING_WINDOW` gate refuses every AY 2026–27 export.
 
 ## API changes
 
@@ -28,7 +37,7 @@ Changes to existing routes:
 ## Frontend implications
 
 - Show the five levels separately. Never present "export available" as filing. Always show "Government filing: unsupported".
-- Show gate messages from `gates[*].message`. Show `findings` for detail, such as `AADHAAR_NUMBER_NOT_COLLECTED`, `ROUNDING_CONFLICT` and `SLAB_TAX_ROUNDING_UNVERIFIED`. For D1, show `rounding.statutory_section_288b`, `rounding.official` and `rounding.literal_rule_105_106` side by side.
+- Show gate messages from `gates[*].message`. Show `findings` for detail, such as `AADHAAR_NUMBER_NOT_COLLECTED`, `ROUNDING_CONFLICT`, `SLAB_TAX_ROUNDING_UNVERIFIED` and `UTILITY_SLAB_ROUNDING_DIVERGENCE`. For D1, show `rounding.statutory_section_288b`, `rounding.official` and `rounding.literal_rule_105_106` side by side.
 - Taxpayer flow: once the CA finalizes, the client sees the statement and confirms it with the returned `body_sha256`. Any later change produces a new hash, so ask the client to confirm again. No notification is sent for this step yet. Add a prompt in the client view.
 - Coverage states for labels: `KNOWN`, `ZERO`, `ZERO_BY_DECLARATION` (show the basis), `COMPUTED_OFFICIAL_ROUNDING`, `METADATA`, `NOT_APPLICABLE`, `OPTIONAL_NOT_PROVIDED`, `MISSING`.
 - When `warnings` contains `BALANCE_PAYABLE_SECTION_140A`, require an explicit CA checkbox, then send it in `acknowledged_warnings`.
@@ -44,8 +53,8 @@ Changes to existing routes:
 
 ## Open items for the next agent
 
-1. Run the manual utility round trip in [m6a.md](m6a.md#utility-round-trip), then record its evidence in the registry. It needs an isolated workstation and the owner's approval to install the utility or enable macros.
-2. Decide D1 from that evidence. If the utility representation is confirmed, extend `velora.official_rounding` with a new policy version. Keep both representations visible.
+1. Run the manual procedure in [m6a_utility_roundtrip.md](m6a_utility_roundtrip.md#manual-verification-procedure) in an isolated Windows virtual machine with licensed Excel and the clock set to 10 July 2026. Then record the results, screenshots and hashes in `docs/benchmarks/m6a-utility-roundtrip.json` and the registry. Rerun `scripts/m6a_static_utility_analysis.py` if ITD publishes new workbooks.
+2. Decide D1 and the ITR-4 layered slab tax from that evidence. If the utility representation is confirmed, extend `velora.official_rounding` with a new policy version. Keep both representations visible.
 3. Decide on Aadhaar collection with legal input before removing the blocker.
 4. Add a client notification when a taxpayer confirmation is pending, using the existing notification transitions in the same transaction.
 5. Regenerate `docs/m6a_field_mapping.md` with `scripts/generate_m6a_field_mapping.py` after changing the mapping.

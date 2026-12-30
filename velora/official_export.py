@@ -143,7 +143,7 @@ def build_official(*, record: dict, projection: dict, declarations: dict, schema
     blockers, origins = [], {}
     values = {path: item["value"] for path, item in projection.items()}
     fields_by_path = {path: item["field"] for path, item in projection.items()}
-    rounding = represent(record["computation"])
+    rounding = represent(record["computation"], form)
     overrides = {tax + name: name for name in TAX_OVERRIDES}
     overrides |= {root + "TaxPaid/TaxesPaid/TotalTaxesPaid": "TotalTaxesPaid", root + "TaxPaid/BalTaxPayable": "BalTaxPayable",
                   root + "Refund/RefundDue": "RefundDue"}

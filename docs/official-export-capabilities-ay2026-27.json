@@ -1,8 +1,8 @@
 {
   "assessment_year": "2026-27",
-  "registry_version": "m6a-1",
+  "registry_version": "m6a-2",
   "environment": "PRODUCTION",
-  "recorded_on": "2026-12-30",
+  "recorded_on": "2026-12-31",
   "government_filing": "UNSUPPORTED",
   "note": "Export opens for a scenario only after an official offline utility round trip is recorded here with its evidence. A schema pass alone never opens it.",
   "scenarios": {
@@ -10,22 +10,93 @@
       "form": "ITR-1",
       "internal_draft": "AVAILABLE",
       "official_representation": "IMPLEMENTED",
-      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
-      "export": "DISABLED"
+      "utility_round_trip": {
+        "status": "NOT_PERFORMED",
+        "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+        "attempted_on": "2026-12-31",
+        "utility": null,
+        "assessment_year": null,
+        "performed_on": null,
+        "evidence_sha256": null,
+        "record": {
+          "file": "docs/benchmarks/m6a-utility-roundtrip.json",
+          "sha256": "6636d504a04feec71b2621d877edff071d2d00fcef53d11744211018b085ef42"
+        },
+        "static_analysis": {
+          "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+          "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+          "result": "CONSISTENT_NOT_EXECUTED"
+        }
+      },
+      "export": "DISABLED",
+      "open_issues": [
+        "NO_ITD_SOFTWARE_IDENTITY",
+        "UTILITY_ROUND_TRIP_NOT_PERFORMED",
+        "DIGEST_PLACEHOLDER_ACCEPTANCE_UNVERIFIED",
+        "PORTAL_ROUNDING_EXPECTATION_UNVERIFIED"
+      ]
     },
     "ITR4_44AD": {
       "form": "ITR-4",
       "internal_draft": "AVAILABLE",
       "official_representation": "IMPLEMENTED",
-      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
-      "export": "DISABLED"
+      "utility_round_trip": {
+        "status": "NOT_PERFORMED",
+        "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+        "attempted_on": "2026-12-31",
+        "utility": null,
+        "assessment_year": null,
+        "performed_on": null,
+        "evidence_sha256": null,
+        "record": {
+          "file": "docs/benchmarks/m6a-utility-roundtrip.json",
+          "sha256": "6636d504a04feec71b2621d877edff071d2d00fcef53d11744211018b085ef42"
+        },
+        "static_analysis": {
+          "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+          "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+          "result": "CONSISTENT_NOT_EXECUTED"
+        }
+      },
+      "export": "DISABLED",
+      "open_issues": [
+        "NO_ITD_SOFTWARE_IDENTITY",
+        "UTILITY_ROUND_TRIP_NOT_PERFORMED",
+        "DIGEST_PLACEHOLDER_ACCEPTANCE_UNVERIFIED",
+        "PORTAL_ROUNDING_EXPECTATION_UNVERIFIED",
+        "ITR4_DESCRIPTION_UNVERIFIED"
+      ]
     },
     "ITR4_44ADA": {
       "form": "ITR-4",
       "internal_draft": "AVAILABLE",
       "official_representation": "IMPLEMENTED",
-      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
-      "export": "DISABLED"
+      "utility_round_trip": {
+        "status": "NOT_PERFORMED",
+        "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+        "attempted_on": "2026-12-31",
+        "utility": null,
+        "assessment_year": null,
+        "performed_on": null,
+        "evidence_sha256": null,
+        "record": {
+          "file": "docs/benchmarks/m6a-utility-roundtrip.json",
+          "sha256": "6636d504a04feec71b2621d877edff071d2d00fcef53d11744211018b085ef42"
+        },
+        "static_analysis": {
+          "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+          "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+          "result": "CONSISTENT_NOT_EXECUTED"
+        }
+      },
+      "export": "DISABLED",
+      "open_issues": [
+        "NO_ITD_SOFTWARE_IDENTITY",
+        "UTILITY_ROUND_TRIP_NOT_PERFORMED",
+        "DIGEST_PLACEHOLDER_ACCEPTANCE_UNVERIFIED",
+        "PORTAL_ROUNDING_EXPECTATION_UNVERIFIED",
+        "ITR4_DESCRIPTION_UNVERIFIED"
+      ]
     }
   }
 }

@@ -271,7 +271,15 @@ $env:VELORA_ITR_SCHEMA_DIR = '.velora-dev/m3/official'
 1. Set `VELORA_M6A_ARTIFACT_DIR` and run the M6A tests.
 2. Run `python scripts/generate_m6a_field_mapping.py <artifact dir> $env:VELORA_ITR_SCHEMA_DIR docs/m6a_field_mapping.md`.
 
-[M6A report and manual utility verification](docs/m6a.md) · [Integration handoff](docs/m6a_agent_handoff.md)
+The offline utility round trip has not been performed. It needs an isolated Windows virtual machine with licensed Excel. To refresh the static evidence, place the v1.2 Excel workbooks next to the schemas and run:
+
+```powershell
+& $python -I scripts/m6a_static_utility_analysis.py $env:VELORA_ITR_SCHEMA_DIR docs/m6a_samples docs/benchmarks/m6a-utility-static-analysis.json docs/m6a_utility_discrepancies.md
+```
+
+That command reads the workbooks as files and never runs their macros.
+
+[M6A report](docs/m6a.md) · [Utility verification and manual procedure](docs/m6a_utility_roundtrip.md) · [Integration handoff](docs/m6a_agent_handoff.md)
 
 ## Run independent QA
 

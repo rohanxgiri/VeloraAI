@@ -51,7 +51,7 @@ When the return shows tax payable, the export also needs the CA to acknowledge `
 
 ## Creation metadata
 
-The ITD ERI API specification includes error EF500059: "The software Id is not linked with the ERI". `SWCreatedBy` and `JSONCreatedBy` (`SW` followed by eight digits) therefore identify software registered with ITD. Strings in the official v1.2 Excel utilities show that they write ITD's own identifier (`SW90002526`). They compute `Digest` as Base64 HMAC-SHA256 with an embedded secret. M6A did not extract or use that secret.
+The ITD ERI API specification includes error EF500059: "The software Id is not linked with the ERI". `SWCreatedBy` and `JSONCreatedBy` (`SW` followed by eight digits) therefore identify software registered with ITD. The official v1.2 Excel utilities write ITD's own identifier, `SW90002627`, read statically on 31 December 2026. Earlier M6A notes named `SW90002526`, which is the previous year's value. The utilities compute `Digest` as an iterated HMAC-SHA256 with an embedded secret. M6A did not extract or use that secret. [Utility verification](m6a_utility_roundtrip.md#software-identity-and-creation-metadata)
 
 - Velora reads its identity from `VELORA_ITD_SOFTWARE_REGISTRATION`, a JSON file that the deploying organization maintains. It records the identifier, the ERI registration reference, the registered entity, the attestor and the date. Velora refuses the official utility's identifiers.
 - `Digest` is the schema-permitted literal `-`. Whether the portal accepts it from third-party software is not established, so it is part of the utility verification gate.
@@ -61,13 +61,14 @@ The ITD ERI API specification includes error EF500059: "The software Id is not l
 
 ## D1 rounding
 
-[`velora.official_rounding`](../velora/official_rounding.py) leaves the approved statutory computation unchanged. It derives the integer fields separately and records both representations.
+[`velora.official_rounding`](../velora/official_rounding.py) leaves the approved statutory computation unchanged. It derives the integer fields separately and records both representations. Policy `ay2026-27-official-rounding-v2` adds the ITR-4 slab-layer comparison found in the [static utility analysis](m6a_utility_roundtrip.md#rounding).
 
 | Status | Rule | Export |
 | --- | --- | --- |
 | `EXACT` | Every amount is already a whole rupee | Allowed |
 | `UTILITY_ROUNDED_CONSISTENT` | Cess and gross tax are rounded field by field as the v1.2 workbook formulas do. The resulting balance and refund equal the Section 288B figures. | Allowed. The internal draft already requires CA acknowledgement of fractional values. |
-| `SLAB_TAX_ROUNDING_UNVERIFIED` | Slab tax has paise. The utility fills that cell through a macro. | Blocked |
+| `SLAB_TAX_ROUNDING_UNVERIFIED` | Slab tax has paise. The ITR-1 macro rounds it with VBA `Round` (half to even), and the ITR-4 formula rounds each 5% layer. The portal's expectation is unverified. | Blocked |
+| `UTILITY_SLAB_ROUNDING_DIVERGENCE` | ITR-4, new regime. The workbook's layered slab tax differs from the statutory amount, by up to INR 3 even for a whole-rupee result. | Blocked |
 | `ROUNDING_CONFLICT` | The utility chain and Section 288B give different balances or refunds | Blocked |
 
 Fixture `ROUND-PARITY-D1` has exact liability INR 74,895.60 and TDS INR 74,891. The three candidate representations of the balance are:
@@ -79,20 +80,12 @@ The evaluation and the unit tests record all three. The conflict cannot be settl
 
 ## Utility round trip
 
-**Not performed, so no compatibility claim is made.** Two official utilities exist:
-- The Windows utility 1.2.6 (`ITDe-Filing-2026-Setup-1.2.6`, archive SHA-256 in the source register) is a GUI installer. It cannot be driven unattended here.
-- The ITR-1 and ITR-4 v1.2 Excel utilities can import and generate JSON only with VBA macros enabled. They select files through an interactive `msoFileDialogFilePicker`.
+**Not performed, so no compatibility claim is made.** On 31 December 2026 no isolated Windows environment was available, and the verification restrictions require stopping rather than enabling macros or installing the utility on the host. Several checks were completed without running official code:
+- the artifacts were downloaded again and their hashes checked
+- their signatures were checked and they were scanned with Defender
+- a static reading of the import and formula logic was compared with the three candidates
 
-Installing software or enabling macros from downloaded workbooks is a security decision for the workstation owner. Neither was done.
-
-Manual verification, on an isolated Windows workstation with synthetic data only:
-1. Use the candidates in [`m6a_samples/`](m6a_samples/). Or download one from `GET …/official/candidate` for a finalized synthetic draft. Candidates omit `CreationInfo` and are named `NOT-FOR-FILING`.
-2. Record the SHA-256 of the utility archive and workbook, and check them against the source register. Record the utility version and assessment year as the utility displays them.
-3. Import the candidate (`ITR1_SALARY_INTEREST`, `ITR4_44AD`, `ITR4_44ADA`). Run the utility's validation, and record every error and warning verbatim.
-4. Compare total income, slab tax, rebate, cess, interest, taxes paid, balance and refund, and for ITR-4 the Schedule BP receipts and profits. Note whether the utility accepts `Digest: "-"` or replaces it.
-5. Generate the utility's JSON without submitting it. Compare the populated fields semantically with Velora's candidate. Keys, values and array contents must match. Byte equality is not required.
-6. Repeat with a D1 fixture to observe the utility's balance. Do not log in, upload or submit.
-7. Record the results, the evidence hash and the date in the capability registry. Only then, and only for the verified scenarios, can a release reviewer set `export: ENABLED`.
+The [verification report](m6a_utility_roundtrip.md) records the results and the manual procedure for an isolated virtual machine. It is supported by [machine-readable results](benchmarks/m6a-utility-roundtrip.json), the [static analysis](benchmarks/m6a-utility-static-analysis.json) and the [field-level discrepancy report](m6a_utility_discrepancies.md).
 
 ## Security and audit
 
@@ -110,17 +103,18 @@ Manual verification, on an isolated Windows workstation with synthetic data only
 | M4C baseline in the M6A worktree (SQLite) | 110 run, OK, 2 skipped |
 | Full suite with M6A, SQLite | 128 run, OK, 2 skipped (PostgreSQL schema isolation, vector retrieval) |
 | Full suite with M6A, disposable PostgreSQL 18.4 cluster | 128 run, OK, 1 skipped (pgvector and Ollama retrieval; the cluster has no pgvector) |
-| `test_m6a.py` | 18 OK |
+| `test_m6a.py` | 22 OK |
 | Independent QA suites (`test_m4qa_*.py`) | OK, engine fingerprints unchanged |
 | `python -m velora.benchmark_tax` | 8 of 8 passed |
 | `python demo.py` | Matches `docs/demo-output.json` |
 
-The 18 M6A tests cover the following:
+The 22 M6A tests cover the following:
 - ITR-1 with salary TDS and a refund.
 - 44AD and 44ADA exports, each checked by the independent `velora_qa` schema and rule checker, with values compared semantically against the approved computation.
 - Default blocking, the Aadhaar blocker, the evidence change that supersedes an export, and a change to the release configuration.
 - Borrowed and malformed identifiers, a mismatched environment, an invalid city, the filing window, an unsupported scenario, the Section 140A acknowledgement, and role and cross-client denial.
-- The append-only guards and the four rounding outcomes.
+- The append-only guards, the five rounding outcomes and the ITR-4 workbook layer comparison.
+- Reproduction of the committed static utility analysis from the pinned workbooks.
 - The independent fixture sweep. Every ITR-1 fixture that the engine completes has 0 schema errors and 0 rule failures under the independent checker. D1, NEW-03, NEW-04 and ROUND-288A-01 stay blocked for their documented reasons.
 
 Reproduce with the pinned schemas:
@@ -134,8 +128,8 @@ $env:VELORA_ITR_SCHEMA_DIR = '.velora-dev/m3/official'
 ## Remaining blockers
 
 1. An ITD-assigned software identity linked to a registered ERI, held by the deploying organization.
-2. An official utility round trip for each scenario, including whether `Digest: "-"` is accepted.
-3. D1: settle the balance representation (INR 0, 10 or 5) using utility or portal evidence. Slab-tax paise rounding (Q3).
+2. An official utility round trip for each scenario, including whether `Digest: "-"` is accepted. Not performed, because no isolated environment was available.
+3. D1: settle the balance representation (INR 0, 10 or 5) using utility or portal evidence. Slab-tax paise rounding (Q3), and the ITR-4 layered slab tax.
 4. Aadhaar collection and protection, needed for most resident individuals.
 5. Open research questions from M4: ITR-4 exclusions (Q1), the 44AD cash test (Q2) and receipt-mode classification (Q5).
 6. The filing window closes on 31 December 2026. Revised returns and Section 234I remain out of scope.

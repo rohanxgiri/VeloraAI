@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 import test_tax
 from test_return import ReturnHarness
 from velora import official_export
-from velora.official_capability import registry_status
+from velora.official_capability import registry_status, utility_verified
 from velora.official_metadata import SoftwareRegistration, registration_status
 from velora.official_models import OfficialExportRow
 from velora.official_rounding import represent
@@ -350,7 +350,7 @@ class OfficialExportApiTests(ReturnHarness, unittest.TestCase):
 
     def test_invalid_metadata_environment_and_city_are_refused(self):
         _, _, loc = self.itr1_final()
-        self.configure(reg=registration(software_id="SW90002526"), cap=registry())
+        self.configure(reg=registration(software_id="SW90002627"), cap=registry())
         self.assertFalse(registration_status()["valid"])
         self.assertIn("SOFTWARE_REGISTRATION", self.evaluation(loc)["blockers"])
         self.configure(reg=registration(software_id="SW123"), cap=registry())
@@ -396,8 +396,9 @@ class OfficialExportApiTests(ReturnHarness, unittest.TestCase):
 
 class RoundingRepresentationTests(unittest.TestCase):
     @staticmethod
-    def result(slab, cess, gross, tds, payable="0.00", refund="0.00", rebate="0.00"):
-        return {"tax": {"tax_before_rebate": slab, "rebate_87a": rebate, "rebate_marginal_relief_87a": "0.00",
+    def result(slab, cess, gross, tds, payable="0.00", refund="0.00", rebate="0.00", income=None, regime="NEW"):
+        return {"regime": regime, "income": {"total_taxable_income": income},
+                "tax": {"tax_before_rebate": slab, "rebate_87a": rebate, "rebate_marginal_relief_87a": "0.00",
                         "surcharge": "0.00", "health_and_education_cess": cess, "tax_before_credits_and_interest": gross},
                 "settlement": {"credits": {"tds": tds, "tcs": "0.00", "advance_tax": "0.00", "self_assessment_tax": "0.00"},
                                "interest_234a": "0.00", "interest_234b": "0.00", "interest_234c": "0.00",
@@ -427,6 +428,24 @@ class RoundingRepresentationTests(unittest.TestCase):
         self.assertIsNone(outcome["fields"])
         self.assertFalse(outcome["exportable"])
 
+    def test_itr4_workbook_layer_rounding_divergence_blocks_a_whole_rupee_result(self):
+        # Total income 8,12,350: statute 20,000 + 10% of 12,350 = 21,235. The ITR-4 workbook rounds
+        # each 5% layer separately: ROUND(20,617.5) + ROUND(617.5) = 21,236.
+        computation = self.result("21235.00", "0.00", "0.00", "0.00", rebate="21235.00", income="812350.00")
+        outcome = represent(computation, "ITR-4")
+        self.assertEqual(outcome["status"], "UTILITY_SLAB_ROUNDING_DIVERGENCE")
+        self.assertFalse(outcome["exportable"])
+        self.assertEqual(outcome["comparison"]["utility_slab_tax"], {"statutory": 21235, "itr4_workbook_layers": 21236})
+        self.assertEqual(represent(computation, "ITR-1")["status"], "EXACT")
+        self.assertEqual(represent(computation | {"regime": "OLD"}, "ITR-4")["status"], "EXACT")
+
+    def test_itr4_layers_agree_with_the_statute_for_round_incomes(self):
+        # 12,50,000 under the new regime: both give 20,000 + 40,000 + 7,500 = 67,500.
+        outcome = represent(self.result("67500.00", "2000.00", "52000.00", "52000.00", rebate="17500.00",
+                                        income="1250000.00"), "ITR-4")
+        self.assertEqual(outcome["status"], "EXACT")
+        self.assertEqual(outcome["comparison"]["utility_slab_tax"]["itr4_workbook_layers"], 67500)
+
     def test_whole_rupee_computation_is_exact(self):
         outcome = represent(self.result("52000.00", "2080.00", "54080.00", "54080.00"))
         self.assertEqual(outcome["status"], "EXACT")
@@ -435,7 +454,7 @@ class RoundingRepresentationTests(unittest.TestCase):
 
 class MetadataTests(unittest.TestCase):
     def test_registration_rejects_borrowed_and_malformed_identifiers(self):
-        for software_id in ("SW90002526", "SW90002425", "SW1234567", "XX12345678"):
+        for software_id in ("SW90002627", "SW90002526", "SW90002425", "SW90002324", "SW1234567", "XX12345678"):
             with self.subTest(software_id=software_id), self.assertRaises(ValueError):
                 SoftwareRegistration.model_validate(registration(software_id=software_id))
         self.assertEqual(SoftwareRegistration.model_validate(registration()).digest_policy, "SCHEMA_PLACEHOLDER")
@@ -447,7 +466,8 @@ class MetadataTests(unittest.TestCase):
             self.assertEqual(status["environment"], "PRODUCTION")
             for entry in status["scenarios"].values():
                 self.assertEqual(entry["export"], "DISABLED")
-                self.assertEqual(entry["utility_round_trip"]["status"], "NOT_DEMONSTRATED")
+                self.assertEqual(entry["utility_round_trip"]["status"], "NOT_PERFORMED")
+                self.assertFalse(utility_verified(entry))
 
 
 @unittest.skipUnless(schema_available(), "Set VELORA_ITR_SCHEMA_DIR to the pinned AY 2026-27 schemas")
@@ -497,3 +517,40 @@ class IndependentFixtureTests(unittest.TestCase):
                 self.assertEqual(independent["rule_failures"], 0)
                 complete += 1
         self.assertGreaterEqual(complete, 12)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKBOOKS = ("ITR1_AY_26-27_V1.2.xlsm", "ITR4_AY_26-27_V1.2.xlsm")
+
+
+@unittest.skipUnless(all((SCHEMA_DIR / name).is_file() for name in WORKBOOKS) if str(SCHEMA_DIR) else False,
+                     "Place the pinned v1.2 Excel utilities in VELORA_ITR_SCHEMA_DIR")
+class StaticUtilityAnalysisTests(unittest.TestCase):
+    """The committed static utility evidence must be reproducible from the pinned workbooks."""
+
+    def test_static_analysis_reproduces_the_committed_evidence(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("m6a_static", ROOT / "scripts" / "m6a_static_utility_analysis.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        committed = json.loads((ROOT / "docs" / "benchmarks" / "m6a-utility-static-analysis.json").read_text(encoding="utf-8"))
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "analysis.json"
+            module.main(str(SCHEMA_DIR), str(ROOT / "docs" / "m6a_samples"), str(target))
+            regenerated = json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(regenerated, committed)
+        for form in ("ITR-1", "ITR-4"):
+            identity = committed["workbooks"][form]["identity"]
+            self.assertEqual(identity["active_values"]["SWCreatedBy"], ["SW90002627"])
+            self.assertFalse(identity["import_reads_creation_info"])
+        for scenario in committed["scenarios"].values():
+            self.assertTrue(scenario["formula_replay"]["all_agree"])
+
+    def test_workbook_slab_rounding_matches_the_production_divergence_check(self):
+        import importlib.util
+        from velora.official_rounding import itr4_utility_slab_tax
+        spec = importlib.util.spec_from_file_location("m6a_static", ROOT / "scripts" / "m6a_static_utility_analysis.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for income in (812_350, 1_212_350, 1_250_000, 1_652_370, 2_412_390, 3_750_000):
+            self.assertEqual(module.itr4_formula_slab(income), int(itr4_utility_slab_tax(income)), income)

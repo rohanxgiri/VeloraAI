@@ -1,0 +1,3188 @@
+{
+  "analysis": "STATIC_ONLY_NOT_A_ROUND_TRIP",
+  "executed_official_code": false,
+  "workbooks": {
+    "ITR-1": {
+      "file": "ITR1_AY_26-27_V1.2.xlsm",
+      "sha256": "556f86939c4d9d9772ce0e2cdf916f109712442777f4582330023539a39eb872",
+      "vba_modules": 73,
+      "vba_project_signed": false,
+      "identity": {
+        "active_values": {
+          "IntermediaryCity": [
+            "Delhi"
+          ],
+          "JSONCreatedBy": [
+            "SW90002627"
+          ],
+          "SWCreatedBy": [
+            "SW90002627"
+          ],
+          "SWVersionNo": [
+            "R3"
+          ]
+        },
+        "software_ids_seen_including_comments": [
+          "SW90002324",
+          "SW90002425",
+          "SW90002526",
+          "SW90002627"
+        ],
+        "digest_placeholder_written_before_hashing": true,
+        "digest_computed_with_embedded_key_hmac_sha256": true,
+        "import_reads_creation_info": false
+      },
+      "tax_cells": {
+        "IncD.TotalIncome": {
+          "cell": "'Income Details'!$AO$164",
+          "formula": "ROUND(MAX(0,IncD.GrossTotIncome-IncD.TotalChapVIADeductions),-1)",
+          "locked": true
+        },
+        "IncD.TotalTaxPayable": {
+          "cell": "'Income Details'!$AO$176",
+          "formula": null,
+          "locked": true
+        },
+        "IncD.Rebate87A": {
+          "cell": "'Income Details'!$AO$177",
+          "formula": "IF(BacValue=2,IF((IncD.TotalIncome_New)<=500000,MIN(IncD.TotalTaxPayable,12500),0),IF(BacValue=1,IF((IncD.TotalIncome)<=1200000,MIN(IncD.TotalTaxPayable,60000),IF((IncD.TotalTaxPayable>(IncD.TotalIncome-1200000)),(IncD.TotalTaxPayable-(IncD.TotalIncome-1200000)),0)),0))",
+          "locked": true
+        },
+        "IncD.TaxPayableOnRebate": {
+          "cell": "'Income Details'!$AO$178",
+          "formula": "ROUND(IncD.TotalTaxPayable-IncD.Rebate87A,0)",
+          "locked": true
+        },
+        "IncD.EducationCess": {
+          "cell": "'Income Details'!$AO$180",
+          "formula": "ROUND((IncD.TaxPayableOnRebate)*0.04,0)",
+          "locked": true
+        },
+        "IncD.GrossTaxLiability": {
+          "cell": "'Income Details'!$AO$181",
+          "formula": "ROUND(IncD.TaxPayableOnRebate+IncD.EducationCess,0)",
+          "locked": true
+        },
+        "IncD.NetTaxLiability": {
+          "cell": "'Income Details'!$AO$184",
+          "formula": "ROUND(MAX(IncD.GrossTaxLiability-IncD.Section89-IncD.Section89A,0),0)",
+          "locked": true
+        },
+        "IncD.TotTaxPlusIntrstPay": {
+          "cell": "'Income Details'!$AO$191",
+          "formula": "IncD.GrossTaxLiability+IncD.IntrstPayUs234A+IncD.IntrstPayUs234B+IncD.IntrstPayUs234C+IncD.IntrstPayUs234F-IncD.Section89",
+          "locked": true
+        },
+        "IncD.BalTaxPayable": {
+          "cell": "'Taxes Paid and Verification'!$I$9",
+          "formula": "ROUND(IF(IncD.TotTaxPlusIntrstPay>IncD.TotalTaxesPaid, MAX(IncD.TotTaxPlusIntrstPay-IncD.TotalTaxesPaid,0),0),-1)",
+          "locked": true
+        },
+        "IncD.RefundDue": {
+          "cell": "'Taxes Paid and Verification'!$I$10",
+          "formula": "ROUND(IF(IncD.TotTaxPlusIntrstPay<IncD.TotalTaxesPaid, MAX(IncD.TotalTaxesPaid-IncD.TotTaxPlusIntrstPay,0),0),-1)",
+          "locked": true
+        },
+        "IncD.IntrstPayUs234A": {
+          "cell": "'Income Details'!$AO$185",
+          "formula": null,
+          "locked": false
+        },
+        "IncD.IntrstPayUs234B": {
+          "cell": "'Income Details'!$AO$186",
+          "formula": null,
+          "locked": false
+        },
+        "IncD.IntrstPayUs234C": {
+          "cell": "'Income Details'!$AO$187",
+          "formula": null,
+          "locked": true
+        },
+        "IncD.IntrstPayUs234F": {
+          "cell": "'Income Details'!$AO$188",
+          "formula": null,
+          "locked": false
+        }
+      }
+    },
+    "ITR-4": {
+      "file": "ITR4_AY_26-27_V1.2.xlsm",
+      "sha256": "a293ede9dd00378f7637134478dafe538949da1e527900a9690c7886e6c76467",
+      "vba_modules": 79,
+      "vba_project_signed": false,
+      "identity": {
+        "active_values": {
+          "IntermediaryCity": [
+            "Delhi"
+          ],
+          "JSONCreatedBy": [
+            "SW90002627"
+          ],
+          "SWCreatedBy": [
+            "SW90002627"
+          ],
+          "SWVersionNo": [
+            "R3"
+          ]
+        },
+        "software_ids_seen_including_comments": [
+          "SW90002425",
+          "SW90002526",
+          "SW90002627"
+        ],
+        "digest_placeholder_written_before_hashing": true,
+        "digest_computed_with_embedded_key_hmac_sha256": true,
+        "import_reads_creation_info": false
+      },
+      "tax_cells": {
+        "IncD.TotalIncome": {
+          "cell": "'Income Details'!$AO$223",
+          "formula": "ROUND(MAX(0,IncD.GrossTotIncome-IncD.TotalChapVIADeductions),-1)",
+          "locked": true
+        },
+        "IncD.TotalTaxPayable": {
+          "cell": "'Income Details'!$AO$226",
+          "formula": "ROUND(TaxCalc!D26,0)",
+          "locked": true
+        },
+        "IncD.Rebate87A": {
+          "cell": "'Income Details'!$AO$227",
+          "formula": "IF(MID(sheet1.Status,1,1)=\"I\",IF(bacValue=2,IF((IncD.TotalIncome_New)<=500000,MIN(IncD.TotalTaxPayable,12500),0),IF(bacValue=1,IF((IncD.TotalIncome)<=1200000,MIN(IncD.TotalTaxPayable,60000),IF((IncD.TotalTaxPayable>(IncD.TotalIncome-1200000)),(IncD.TotalTaxPayable-(IncD.TotalIncome-1200000)),0)),0)),0)",
+          "locked": true
+        },
+        "IncD.TaxPayableOnRebate": {
+          "cell": "'Income Details'!$AO$228",
+          "formula": "ROUND(IncD.TotalTaxPayable-IncD.Rebate87A,0)",
+          "locked": true
+        },
+        "IncD.EducationCess": {
+          "cell": "'Income Details'!$AO$230",
+          "formula": "ROUND((IncD.TaxPayableOnRebate)*0.04,0)",
+          "locked": true
+        },
+        "IncD.GrossTaxLiability": {
+          "cell": "'Income Details'!$AO$231",
+          "formula": "ROUND(IncD.TaxPayableOnRebate+IncD.SurchargeOnTaxPayable+IncD.EducationCess,0)",
+          "locked": true
+        },
+        "IncD.NetTaxLiability": {
+          "cell": "'Income Details'!$AO$234",
+          "formula": "ROUND(MAX(IncD.GrossTaxLiability-IncD.Section89-IncD.Section89A,0),0)",
+          "locked": true
+        },
+        "IncD.TotTaxPlusIntrstPay": {
+          "cell": "'Income Details'!$AO$241",
+          "formula": "SUM(IncD.NetTaxLiability,IncD.IntrstPayUs234A,IncD.IntrstPayUs234B,IncD.IntrstPayUs234C,IncD.IntrstPayUs234F,IncD.IntrstPayUs234I)",
+          "locked": true
+        },
+        "IncD.BalTaxPayable": {
+          "cell": "'Taxes Paid and Verification'!$I$9",
+          "formula": "ROUND(MAX(0,IncD.TotTaxPlusIntrstPay-IncD.TotalTaxesPaid),-1)",
+          "locked": true
+        },
+        "IncD.RefundDue": {
+          "cell": "'Taxes Paid and Verification'!$I$10",
+          "formula": "ROUND(MAX(0,IncD.TotalTaxesPaid-IncD.TotTaxPlusIntrstPay),-1)",
+          "locked": true
+        },
+        "IncD.IntrstPayUs234A": {
+          "cell": "'Income Details'!$AO$235",
+          "formula": null,
+          "locked": false
+        },
+        "IncD.IntrstPayUs234B": {
+          "cell": "'Income Details'!$AO$236",
+          "formula": null,
+          "locked": false
+        },
+        "IncD.IntrstPayUs234C": {
+          "cell": "'Income Details'!$AO$237",
+          "formula": null,
+          "locked": true
+        },
+        "IncD.IntrstPayUs234F": {
+          "cell": "'Income Details'!$AO$238",
+          "formula": null,
+          "locked": false
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "ITR1_SALARY_INTEREST": {
+      "form": "ITR-1",
+      "candidate": "ITR1_SALARY_INTEREST.candidate.json",
+      "candidate_sha256": "7af5b53b9727195490d4d99addaa22d061c481f3266b7bd0c6760efd9cf0a9c6",
+      "import_coverage": {
+        "counts": {
+          "NOT_REFERENCED": 30,
+          "IMPORTED": 69,
+          "COMMENTED_OUT": 13
+        },
+        "fields": [
+          {
+            "path": "/ITR/ITR1/Form_ITR1/FormName",
+            "value": "ITR-1",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/Form_ITR1/Description",
+            "value": "For Indls having Income from Salary, Pension, family pension and Interest",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/Form_ITR1/AssessmentYear",
+            "value": "2026",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/Form_ITR1/SchemaVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/Form_ITR1/FormVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/AssesseeName/FirstName",
+            "value": "Mira",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:179",
+              "Module1:84",
+              "Module2:84"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/AssesseeName/SurNameOrOrgName",
+            "value": "Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:181",
+              "Module1:86",
+              "Module2:86"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/PAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:182",
+              "Module1:87",
+              "Module2:87"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/ResidenceNo",
+            "value": "7 Demonstration House",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:183",
+              "Module1:88",
+              "Module2:88"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/LocalityOrArea",
+            "value": "Synthetic Ward",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:186",
+              "Module1:91",
+              "Module2:91"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/CityOrTownOrDistrict",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:187",
+              "Module1:92",
+              "Module2:92"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/StateCode",
+            "value": "19",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:188",
+              "Module1:93",
+              "Module2:93"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/CountryCode",
+            "value": "91",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:190",
+              "Module1:95",
+              "Module2:95"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/PinCode",
+            "value": 411001,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:195",
+              "Module1:100",
+              "Module2:100"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/CountryCodeMobile",
+            "value": 91,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:192",
+              "Module1:97",
+              "Module2:97"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/MobileNo",
+            "value": 9999900000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:193",
+              "Module1:98",
+              "Module2:98"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/Address/EmailAddress",
+            "value": "mira@example.invalid",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:194",
+              "Module1:99",
+              "Module2:99"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/SecondaryAdd",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:200"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/DOB",
+            "value": "1988-05-12",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:216",
+              "Module1:102",
+              "Module2:102"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/PersonalInfo/EmployerCategory",
+            "value": "OTH",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:221",
+              "Module1:107",
+              "Module2:107"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/FilingStatus/ReturnFileSec",
+            "value": 11,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:427",
+              "Module1:202",
+              "Module2:202"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/FilingStatus/OptOutNewTaxRegime",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:539",
+              "ImportJson:614"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/FilingStatus/SeventhProvisio139",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:461",
+              "Module1:225",
+              "Module2:223"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/FilingStatus/AsseseeRepFlg",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:870"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/FilingStatus/ItrFilingDueDate",
+            "value": "2026-07-31",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:781"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/GrossSalary",
+            "value": 1275000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1260",
+              "Module1:369",
+              "Module2:368"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/Salary",
+            "value": 1275000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1261",
+              "Module1:370",
+              "Module2:369"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/PerquisitesValue",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1262",
+              "Module1:371",
+              "Module2:370"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/ProfitsInSalary",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1263",
+              "Module1:372",
+              "Module2:371"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/NetSalary",
+            "value": 1275000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductionUs16",
+            "value": 75000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1268",
+              "Module1:373",
+              "Module2:372"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductionUs16ia",
+            "value": 75000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1269",
+              "Module1:374",
+              "Module2:373"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/IncomeFromSal",
+            "value": 1200000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/IncomeOthSrc",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1281",
+              "Module1:383",
+              "Module2:382"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/GrossTotIncome",
+            "value": 1200000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/GrossTotIncomeIncLTCG112A",
+            "value": 1200000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1282",
+              "Module1:384",
+              "Module2:383"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1283",
+              "Module1:385",
+              "Module2:384"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1284",
+              "Module1:386",
+              "Module2:385"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1285",
+              "Module1:387",
+              "Module2:386"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1286",
+              "Module1:388",
+              "Module2:387"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1287",
+              "Module1:389",
+              "Module2:388"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "Module1:390",
+              "Module2:389"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1289",
+              "Module1:391",
+              "Module2:390"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "Module1:392",
+              "Module2:391"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80EE",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "Module1:393",
+              "Module2:392"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1292",
+              "Module1:394",
+              "Module2:393"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1293",
+              "Module1:395",
+              "Module2:394"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80GGA",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1294",
+              "Module1:396",
+              "Module2:395"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1295",
+              "Module1:397",
+              "Module2:396"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "Module1:398",
+              "Module2:397"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1297",
+              "Module1:399",
+              "Module2:398"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1298",
+              "Module1:400",
+              "Module2:399"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:1304"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/UsrDeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:1805",
+              "Module1:455",
+              "Module2:454"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80EE",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80EEA",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80EEB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80GGA",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/DeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:1807",
+              "Module1:457",
+              "Module2:456"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_IncomeDeductions/TotalIncome",
+            "value": 1200000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:1809",
+              "Module1:459",
+              "Module2:458"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/TotalTaxPayable",
+            "value": 60000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2489",
+              "Module1:720",
+              "Module2:716"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/Rebate87A",
+            "value": 60000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2491",
+              "Module1:722",
+              "Module2:718"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/TaxPayableOnRebate",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2493",
+              "Module1:724",
+              "Module2:720"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/EducationCess",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2495",
+              "Module1:726",
+              "Module2:722"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/GrossTaxLiability",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2497",
+              "Module1:728",
+              "Module2:724"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/Section89",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2500",
+              "Module1:730",
+              "Module2:726"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/NetTaxLiability",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2504",
+              "Module1:732",
+              "Module2:728"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/TotalIntrstPay",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2506",
+              "Module1:734",
+              "Module2:730"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/IntrstPay/IntrstPayUs234A",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2508",
+              "Module1:736",
+              "Module2:732"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/IntrstPay/IntrstPayUs234B",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2510",
+              "Module1:738",
+              "Module2:734"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/IntrstPay/IntrstPayUs234C",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2512",
+              "Module1:740",
+              "Module2:736"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/IntrstPay/LateFilingFee234F",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2514",
+              "Module1:742",
+              "Module2:738"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/ITR1_TaxComputation/TotTaxPlusIntrstPay",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:2517",
+              "Module1:744",
+              "Module2:740"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/TaxesPaid/AdvanceTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3395",
+              "Module1:1031",
+              "Module2:1027"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/TaxesPaid/TDS",
+            "value": 20000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3399",
+              "Module1:1035",
+              "Module2:1031"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/TaxesPaid/TCS",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3403",
+              "Module1:1039",
+              "Module2:1035"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/TaxesPaid/SelfAssessmentTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3407",
+              "Module1:1043",
+              "Module2:1039"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/TaxesPaid/TotalTaxesPaid",
+            "value": 20000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:3411",
+              "Module1:1047",
+              "Module2:1043"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TaxPaid/BalTaxPayable",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:3415",
+              "Module1:1051",
+              "Module2:1047"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/RefundDue",
+            "value": 20000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJson:3534",
+              "Module1:1109",
+              "Module2:1105"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/BankAccountDtls/AddtnlBankDetails/[*]/IFSCCode",
+            "value": "ZZZZ0DEMO01",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3474",
+              "Module1:1091",
+              "Module2:1087"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankName",
+            "value": "Synthetic Test Bank",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3475",
+              "Module1:1092",
+              "Module2:1088"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankAccountNo",
+            "value": "SIM-001234567",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3476",
+              "Module1:1093",
+              "Module2:1089"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/BankAccountDtls/AddtnlBankDetails/[*]/AccountType",
+            "value": "SB",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3498"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Refund/BankAccountDtls/AddtnlBankDetails/[*]/UseForRefund",
+            "value": "true",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3517",
+              "Module1:1094",
+              "Module2:1090"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TDSonSalaries/TDSonSalary/[*]/EmployerOrDeductorOrCollectDetl/TAN",
+            "value": "PNEZ99999Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2888",
+              "Module1:842",
+              "Module2:838"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TDSonSalaries/TDSonSalary/[*]/EmployerOrDeductorOrCollectDetl/EmployerOrDeductorOrCollecterName",
+            "value": "Synthetic Employer",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2889",
+              "Module1:843",
+              "Module2:839"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TDSonSalaries/TDSonSalary/[*]/IncChrgSal",
+            "value": 1200000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2890",
+              "Module1:844",
+              "Module2:840"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TDSonSalaries/TDSonSalary/[*]/TotalTDSSal",
+            "value": 20000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:2891",
+              "Module1:845",
+              "Module2:841"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/TDSonSalaries/TotalTDSonSalaries",
+            "value": 20000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR1/Verification/Declaration/AssesseeVerName",
+            "value": "Mira Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3555",
+              "Module1:1130",
+              "Module2:1126"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Verification/Declaration/FatherName",
+            "value": "Noel Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3556",
+              "Module1:1131",
+              "Module2:1127"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Verification/Declaration/AssesseeVerPAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3557",
+              "Module1:1132",
+              "Module2:1128"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Verification/Capacity",
+            "value": "S",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3544",
+              "Module1:1119",
+              "Module2:1115"
+            ]
+          },
+          {
+            "path": "/ITR/ITR1/Verification/Place",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJson:3554",
+              "Module1:1129",
+              "Module2:1125"
+            ]
+          }
+        ]
+      },
+      "formula_replay": {
+        "scope": "tax chain from GrossTotIncome, new regime, interest taken from the candidate",
+        "fields": [
+          {
+            "field": "TotalIncome",
+            "velora": 1200000,
+            "workbook_formula_prediction": 1200000,
+            "agrees": true
+          },
+          {
+            "field": "TotalTaxPayable",
+            "velora": 60000,
+            "workbook_formula_prediction": 60000,
+            "agrees": true
+          },
+          {
+            "field": "Rebate87A",
+            "velora": 60000,
+            "workbook_formula_prediction": 60000,
+            "agrees": true
+          },
+          {
+            "field": "TaxPayableOnRebate",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "EducationCess",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "GrossTaxLiability",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "NetTaxLiability",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "TotTaxPlusIntrstPay",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "BalTaxPayable",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "RefundDue",
+            "velora": 20000,
+            "workbook_formula_prediction": 20000,
+            "agrees": true
+          }
+        ],
+        "all_agree": true
+      }
+    },
+    "ITR4_44AD": {
+      "form": "ITR-4",
+      "candidate": "ITR4_44AD.candidate.json",
+      "candidate_sha256": "dc400df78935fce3129fa28e15f5c1420abcd15e535f44a3ae4c04d3de6efc5c",
+      "import_coverage": {
+        "counts": {
+          "NOT_REFERENCED": 29,
+          "IMPORTED": 79,
+          "COMMENTED_OUT": 6
+        },
+        "fields": [
+          {
+            "path": "/ITR/ITR4/Form_ITR4/FormName",
+            "value": "ITR-4",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/Description",
+            "value": "For Individuals, HUFs and Firms having presumptive business income",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/AssessmentYear",
+            "value": "2026",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/SchemaVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/FormVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/AssesseeName/FirstName",
+            "value": "Mira",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:181"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/AssesseeName/SurNameOrOrgName",
+            "value": "Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:183"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/PAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:184"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/ResidenceNo",
+            "value": "7 Demonstration House",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:185"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/LocalityOrArea",
+            "value": "Synthetic Ward",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:188"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CityOrTownOrDistrict",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:189"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/StateCode",
+            "value": "19",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:190"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CountryCode",
+            "value": "91",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:192"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/PinCode",
+            "value": 411001,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:197"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CountryCodeMobile",
+            "value": 91,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:194"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/MobileNo",
+            "value": 9999900000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:195"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/EmailAddress",
+            "value": "mira@example.invalid",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:196"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/SecondaryAdd",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:202"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/DOB",
+            "value": "1988-05-12",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:222"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/EmployerCategory",
+            "value": "NA",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:237"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Status",
+            "value": "I",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:262"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/ReturnFileSec",
+            "value": 11,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7237"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/Form10IEAEarlierAYOldRegime",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7255"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/SeventhProvisio139",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7293"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/AsseseeRepFlg",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7238"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/ItrFilingDueDate",
+            "value": "2026-08-31",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7245"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeFromBusinessProf",
+            "value": 1250000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossSalary",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1382"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/NetSalary",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductionUs16",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1389"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductionUs16ia",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1390"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeFromSal",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/TotalIncomeChargeableUnHP",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeOthSrc",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1400"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossTotIncome",
+            "value": 1250000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossTotIncomeIncLTCG112A",
+            "value": 1250000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1401"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1402"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1403"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1404"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1405"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1406"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1407"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1408"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1409"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1411"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1412"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1414"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1415"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1416"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1417"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1419",
+              "ImportJSON:1426"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1488"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1490"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/TotalIncome",
+            "value": 1250000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1492"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TotalTaxPayable",
+            "value": 67500,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2516"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/Rebate87A",
+            "value": 17500,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2517"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TaxPayableOnRebate",
+            "value": 50000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2518"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/EducationCess",
+            "value": 2000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2519"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/GrossTaxLiability",
+            "value": 52000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2520"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/Section89",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2527"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/NetTaxLiability",
+            "value": 52000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2521"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234A",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2522"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234B",
+            "value": 2080,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2523"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234C",
+            "value": 520,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2524"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/LateFilingFee234F",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2525"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TotTaxPlusIntrstPay",
+            "value": 54600,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2526"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/AdvanceTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2589"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TDS",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2590"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TCS",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2591"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/SelfAssessmentTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2592"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TotalTaxesPaid",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2593"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/BalTaxPayable",
+            "value": 54600,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2588"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/RefundDue",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/IFSCCode",
+            "value": "ZZZZ0DEMO01",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4707"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankName",
+            "value": "Synthetic Test Bank",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4710"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankAccountNo",
+            "value": "SIM-001234567",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4713"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/AccountType",
+            "value": "SB",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4719",
+              "ImportJSON:4721",
+              "ImportJSON:4723"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/UseForRefund",
+            "value": "true",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4740"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/AssesseeVerName",
+            "value": "Mira Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4856"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/FatherName",
+            "value": "Noel Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4855"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/AssesseeVerPAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4857"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Capacity",
+            "value": "S",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4859"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Place",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4873"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44AD/[*]/NameOfBusiness",
+            "value": "Zadek Demo Practice",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3897"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44AD/[*]/CodeAD",
+            "value": "09021",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3902"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44AD/[*]/Description",
+            "value": "Synthetic retail supplies",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3910"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/GrsTotalTrnOver",
+            "value": 20000000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3742"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/GrsTrnOverBank",
+            "value": 19200000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3747"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/GrsTotalTrnOverInCash",
+            "value": 800000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3752"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/GrsTrnOverAnyOthMode",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3757"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/PersumptiveInc44AD6Per",
+            "value": 1186000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3760"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/PersumptiveInc44AD8Per",
+            "value": 64000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3763"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44AD/TotPersumptiveInc44AD",
+            "value": 1250000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/SundryCreditors",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3805"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/Inventories",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3819"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/SundryDebtors",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3822"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/CashInHand",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3828"
+            ]
+          }
+        ]
+      },
+      "formula_replay": {
+        "scope": "tax chain from GrossTotIncome, new regime, interest taken from the candidate",
+        "fields": [
+          {
+            "field": "TotalIncome",
+            "velora": 1250000,
+            "workbook_formula_prediction": 1250000,
+            "agrees": true
+          },
+          {
+            "field": "TotalTaxPayable",
+            "velora": 67500,
+            "workbook_formula_prediction": 67500,
+            "agrees": true
+          },
+          {
+            "field": "Rebate87A",
+            "velora": 17500,
+            "workbook_formula_prediction": 17500,
+            "agrees": true
+          },
+          {
+            "field": "TaxPayableOnRebate",
+            "velora": 50000,
+            "workbook_formula_prediction": 50000,
+            "agrees": true
+          },
+          {
+            "field": "EducationCess",
+            "velora": 2000,
+            "workbook_formula_prediction": 2000,
+            "agrees": true
+          },
+          {
+            "field": "GrossTaxLiability",
+            "velora": 52000,
+            "workbook_formula_prediction": 52000,
+            "agrees": true
+          },
+          {
+            "field": "NetTaxLiability",
+            "velora": 52000,
+            "workbook_formula_prediction": 52000,
+            "agrees": true
+          },
+          {
+            "field": "TotTaxPlusIntrstPay",
+            "velora": 54600,
+            "workbook_formula_prediction": 54600,
+            "agrees": true
+          },
+          {
+            "field": "BalTaxPayable",
+            "velora": 54600,
+            "workbook_formula_prediction": 54600,
+            "agrees": true
+          },
+          {
+            "field": "RefundDue",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          }
+        ],
+        "all_agree": true
+      }
+    },
+    "ITR4_44ADA": {
+      "form": "ITR-4",
+      "candidate": "ITR4_44ADA.candidate.json",
+      "candidate_sha256": "45e38635321c2faa888b6e8de70a94e6b8ddc808bb52efd06d2c93fe5032eb7f",
+      "import_coverage": {
+        "counts": {
+          "NOT_REFERENCED": 28,
+          "IMPORTED": 78,
+          "COMMENTED_OUT": 6
+        },
+        "fields": [
+          {
+            "path": "/ITR/ITR4/Form_ITR4/FormName",
+            "value": "ITR-4",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/Description",
+            "value": "For Individuals, HUFs and Firms having presumptive business income",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/AssessmentYear",
+            "value": "2026",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/SchemaVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Form_ITR4/FormVer",
+            "value": "Ver1.0",
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/AssesseeName/FirstName",
+            "value": "Mira",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:181"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/AssesseeName/SurNameOrOrgName",
+            "value": "Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:183"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/PAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:184"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/ResidenceNo",
+            "value": "7 Demonstration House",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:185"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/LocalityOrArea",
+            "value": "Synthetic Ward",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:188"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CityOrTownOrDistrict",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:189"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/StateCode",
+            "value": "19",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:190"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CountryCode",
+            "value": "91",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:192"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/PinCode",
+            "value": 411001,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:197"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/CountryCodeMobile",
+            "value": 91,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:194"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/MobileNo",
+            "value": 9999900000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:195"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Address/EmailAddress",
+            "value": "mira@example.invalid",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:196"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/SecondaryAdd",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:202"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/DOB",
+            "value": "1988-05-12",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:222"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/EmployerCategory",
+            "value": "NA",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:237"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/PersonalInfo/Status",
+            "value": "I",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:262"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/ReturnFileSec",
+            "value": 11,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7237"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/Form10IEAEarlierAYOldRegime",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7255"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/SeventhProvisio139",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7293"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/AsseseeRepFlg",
+            "value": "N",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7238"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/FilingStatus/ItrFilingDueDate",
+            "value": "2026-08-31",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:7245"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeFromBusinessProf",
+            "value": 3750000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossSalary",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1382"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/NetSalary",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductionUs16",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1389"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductionUs16ia",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1390"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeFromSal",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/TotalIncomeChargeableUnHP",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/IncomeOthSrc",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1400"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossTotIncome",
+            "value": 3750000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/GrossTotIncomeIncLTCG112A",
+            "value": 3750000,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1401"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1402"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1403"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1404"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1405"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1406"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1407"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1408"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1409"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1411"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1412"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1414"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1415"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1416"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1417"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:1419",
+              "ImportJSON:1426"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/UsrDeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1488"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80C",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCDEmployeeOrSE",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCD1B",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80CCDEmployer",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80D",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80DD",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80DDB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80E",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80G",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80GG",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80GGC",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80U",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80TTA",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/Section80TTB",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/AnyOthSec80CCH",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/DeductUndChapVIA/TotalChapVIADeductions",
+            "value": 0,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1490"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/IncomeDeductions/TotalIncome",
+            "value": 3750000,
+            "import_status": "COMMENTED_OUT",
+            "references": [
+              "ImportJSON:1492"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TotalTaxPayable",
+            "value": 705000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2516"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/Rebate87A",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2517"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TaxPayableOnRebate",
+            "value": 705000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2518"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/EducationCess",
+            "value": 28200,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2519"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/GrossTaxLiability",
+            "value": 733200,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2520"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/Section89",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2527"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/NetTaxLiability",
+            "value": 733200,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2521"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234A",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2522"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234B",
+            "value": 29328,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2523"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/IntrstPayUs234C",
+            "value": 7332,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2524"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/IntrstPay/LateFilingFee234F",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2525"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxComputation/TotTaxPlusIntrstPay",
+            "value": 769860,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2526"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/AdvanceTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2589"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TDS",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2590"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TCS",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2591"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/SelfAssessmentTax",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2592"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/TaxesPaid/TotalTaxesPaid",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2593"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/TaxPaid/BalTaxPayable",
+            "value": 769860,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:2588"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/RefundDue",
+            "value": 0,
+            "import_status": "NOT_REFERENCED",
+            "references": []
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/IFSCCode",
+            "value": "ZZZZ0DEMO01",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4707"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankName",
+            "value": "Synthetic Test Bank",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4710"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/BankAccountNo",
+            "value": "SIM-001234567",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4713"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/AccountType",
+            "value": "SB",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4719",
+              "ImportJSON:4721",
+              "ImportJSON:4723"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Refund/BankAccountDtls/AddtnlBankDetails/[*]/UseForRefund",
+            "value": "true",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4740"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/AssesseeVerName",
+            "value": "Mira Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4856"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/FatherName",
+            "value": "Noel Zadek",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4855"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Declaration/AssesseeVerPAN",
+            "value": "ZZZPZ1234Z",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4857"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Capacity",
+            "value": "S",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4859"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/Verification/Place",
+            "value": "Pune",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:4873"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44ADA/[*]/NameOfBusiness",
+            "value": "Zadek Demo Practice",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3972"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44ADA/[*]/CodeADA",
+            "value": "16002",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3977"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/NatOfBus44ADA/[*]/Description",
+            "value": "Synthetic accounting services",
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3983"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44ADA/GrsReceipt",
+            "value": 7500000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3769"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44ADA/GrsTrnOverBank44ADA",
+            "value": 7125000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3775"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44ADA/GrsTotalTrnOverInCash44ADA",
+            "value": 375000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3779"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44ADA/GrsTrnOverAnyOthMode44ADA",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3783"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/PersumptiveInc44ADA/TotPersumptiveInc44ADA",
+            "value": 3750000,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3790"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/SundryCreditors",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3805"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/Inventories",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3819"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/SundryDebtors",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3822"
+            ]
+          },
+          {
+            "path": "/ITR/ITR4/ScheduleBP/FinanclPartclrOfBusiness/CashInHand",
+            "value": 0,
+            "import_status": "IMPORTED",
+            "references": [
+              "ImportJSON:3828"
+            ]
+          }
+        ]
+      },
+      "formula_replay": {
+        "scope": "tax chain from GrossTotIncome, new regime, interest taken from the candidate",
+        "fields": [
+          {
+            "field": "TotalIncome",
+            "velora": 3750000,
+            "workbook_formula_prediction": 3750000,
+            "agrees": true
+          },
+          {
+            "field": "TotalTaxPayable",
+            "velora": 705000,
+            "workbook_formula_prediction": 705000,
+            "agrees": true
+          },
+          {
+            "field": "Rebate87A",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          },
+          {
+            "field": "TaxPayableOnRebate",
+            "velora": 705000,
+            "workbook_formula_prediction": 705000,
+            "agrees": true
+          },
+          {
+            "field": "EducationCess",
+            "velora": 28200,
+            "workbook_formula_prediction": 28200,
+            "agrees": true
+          },
+          {
+            "field": "GrossTaxLiability",
+            "velora": 733200,
+            "workbook_formula_prediction": 733200,
+            "agrees": true
+          },
+          {
+            "field": "NetTaxLiability",
+            "velora": 733200,
+            "workbook_formula_prediction": 733200,
+            "agrees": true
+          },
+          {
+            "field": "TotTaxPlusIntrstPay",
+            "velora": 769860,
+            "workbook_formula_prediction": 769860,
+            "agrees": true
+          },
+          {
+            "field": "BalTaxPayable",
+            "velora": 769860,
+            "workbook_formula_prediction": 769860,
+            "agrees": true
+          },
+          {
+            "field": "RefundDue",
+            "velora": 0,
+            "workbook_formula_prediction": 0,
+            "agrees": true
+          }
+        ],
+        "all_agree": true
+      }
+    }
+  },
+  "slab_rounding_sensitivity": [
+    {
+      "total_income": 812350,
+      "statutory_slab_tax": "21235.00",
+      "itr1_macro": 21235,
+      "itr4_formula": 21236
+    },
+    {
+      "total_income": 812360,
+      "statutory_slab_tax": "21236.00",
+      "itr1_macro": 21236,
+      "itr4_formula": 21236
+    },
+    {
+      "total_income": 1212350,
+      "statutory_slab_tax": "61852.50",
+      "itr1_macro": 61852,
+      "itr4_formula": 61854
+    },
+    {
+      "total_income": 1250000,
+      "statutory_slab_tax": "67500.00",
+      "itr1_macro": 67500,
+      "itr4_formula": 67500
+    },
+    {
+      "total_income": 1652370,
+      "statutory_slab_tax": "130474.00",
+      "itr1_macro": 130474,
+      "itr4_formula": 130476
+    },
+    {
+      "total_income": 2412390,
+      "statutory_slab_tax": "303717.00",
+      "itr1_macro": 303717,
+      "itr4_formula": 303720
+    },
+    {
+      "total_income": 412350,
+      "statutory_slab_tax": "617.50",
+      "itr1_macro": 618,
+      "itr4_formula": 618
+    },
+    {
+      "total_income": 412370,
+      "statutory_slab_tax": "618.50",
+      "itr1_macro": 618,
+      "itr4_formula": 619
+    }
+  ]
+}

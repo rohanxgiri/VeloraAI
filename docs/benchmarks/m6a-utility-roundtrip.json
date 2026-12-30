@@ -1,0 +1,155 @@
+{
+  "verification": "M6A offline utility compatibility",
+  "assessment_year": "2026-27",
+  "performed_on": "2026-12-31",
+  "outcome": "NOT_PERFORMED",
+  "reason": "No isolated Windows environment was available. The brief requires stopping rather than enabling macros or installing the utility on the host.",
+  "environment": {
+    "host": "Windows 11 Home Single Language",
+    "windows_sandbox": "NOT_AVAILABLE (not included in Home edition)",
+    "hyper_v_manager": "NOT_AVAILABLE (Home edition)",
+    "vmware_workstation": "INSTALLED, no Windows guest (only Kali Linux VMs registered)",
+    "wsl": "Ubuntu and docker-desktop only (no Excel or Windows GUI)",
+    "host_security_changes": "NONE"
+  },
+  "artifacts": [
+    {
+      "source_id": "OFFLINE_UTILITY",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/ITDe-Filing-2026-Setup-1.2.6.zip",
+      "version": "1.2.6",
+      "page_release_date": "2026-12-22",
+      "http_last_modified": "2026-12-21T19:04:59Z",
+      "sha256": "c236b447ad4702f760337da24fc295d2c4c32db46f4bbe23b25928cdbee45874",
+      "matches_source_register": true,
+      "contents": [
+        {
+          "file": "ITDe-Filing-2026-Setup-1.2.6.msi",
+          "sha256": "b2d7379e1ddec82bcaa7858cb2df3732495d73177b24af3e31ba5545f8ace6b5",
+          "authenticode": "NotSigned"
+        },
+        {
+          "file": "ITDe-Filing-2026-Setup-1.2.6.exe (inside the MSI)",
+          "authenticode": "NotSigned"
+        }
+      ]
+    },
+    {
+      "source_id": "ITR1_EXCEL",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/ITR1_AY_26-27_V1.2.zip",
+      "version": "1.2",
+      "page_release_date": "2026-07-31",
+      "http_last_modified": "2026-11-13T12:19:19Z",
+      "sha256": "1bbcdc4e7c73d385591bfff812c5fcc9709d5856313df8c1b1547521f288588c",
+      "matches_source_register": true,
+      "contents": [
+        {
+          "file": "ITR1_AY_26-27_V1.2.xlsm",
+          "sha256": "556f86939c4d9d9772ce0e2cdf916f109712442777f4582330023539a39eb872",
+          "vba_project_signed": false
+        }
+      ]
+    },
+    {
+      "source_id": "ITR4_EXCEL",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/ITR4_AY_26-27_V1.2.zip",
+      "version": "1.2",
+      "page_release_date": "2026-09-01",
+      "http_last_modified": "2026-11-13T12:19:22Z",
+      "sha256": "8d3bdd230ae0e38cd6f79227e3d0aad3522d34580df3b51027cebb516fc436c0",
+      "matches_source_register": true,
+      "contents": [
+        {
+          "file": "ITR4_AY_26-27_V1.2.xlsm",
+          "sha256": "a293ede9dd00378f7637134478dafe538949da1e527900a9690c7886e6c76467",
+          "vba_project_signed": false
+        }
+      ]
+    }
+  ],
+  "artifact_checks": {
+    "download_source": "Re-downloaded over HTTPS from www.incometax.gov.in on 2026-12-31 into an empty directory. Byte-identical to the registered files.",
+    "published_integrity_information": "The downloads page lists file sizes and release dates only. It publishes no checksums or signatures.",
+    "authenticode": "The 1.2.6 MSI and its executable are not Authenticode signed.",
+    "vba_signatures": "Neither workbook's VBA project is digitally signed, so macro trust cannot be limited to an ITD signer.",
+    "malware_scan": {
+      "tool": "Microsoft Defender MpCmdRun custom scan",
+      "engine": "4.18.26110.10",
+      "signatures": "1.469.40.0 (updated 2026-12-30)",
+      "scope": ".velora-dev/m3/official (archives, MSI, unpacked files, workbooks, schemas)",
+      "result": "No threats found"
+    }
+  },
+  "official_code_executed": false,
+  "macros_enabled": false,
+  "portal_login": false,
+  "submission": false,
+  "scenarios": {
+    "ITR1_SALARY_INTEREST": {
+      "form": "ITR-1",
+      "candidate": "docs/m6a_samples/ITR1_SALARY_INTEREST.candidate.json",
+      "candidate_sha256": "7af5b53b9727195490d4d99addaa22d061c481f3266b7bd0c6760efd9cf0a9c6",
+      "applicable_utilities": [
+        "ITR1_AY_26-27_V1.2.xlsm",
+        "ITDe-Filing-2026 1.2.6"
+      ],
+      "import": "NOT_ATTEMPTED",
+      "offline_validation": "NOT_RUN",
+      "utility_computation_comparison": "NOT_RUN",
+      "regenerated_json": "NOT_GENERATED",
+      "semantic_comparison": "NOT_RUN",
+      "screenshots": [],
+      "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+      "static_evidence": {
+        "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+        "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+        "summary": "Every input field is read by the import routine. Derived fields are recomputed by workbook formulas, and a formula replay agrees with every Velora tax value. This is not a round trip."
+      }
+    },
+    "ITR4_44AD": {
+      "form": "ITR-4",
+      "candidate": "docs/m6a_samples/ITR4_44AD.candidate.json",
+      "candidate_sha256": "dc400df78935fce3129fa28e15f5c1420abcd15e535f44a3ae4c04d3de6efc5c",
+      "applicable_utilities": [
+        "ITR4_AY_26-27_V1.2.xlsm",
+        "ITDe-Filing-2026 1.2.6"
+      ],
+      "import": "NOT_ATTEMPTED",
+      "offline_validation": "NOT_RUN",
+      "utility_computation_comparison": "NOT_RUN",
+      "regenerated_json": "NOT_GENERATED",
+      "semantic_comparison": "NOT_RUN",
+      "screenshots": [],
+      "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+      "static_evidence": {
+        "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+        "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+        "summary": "Every input field is read by the import routine. Derived fields are recomputed by workbook formulas, and a formula replay agrees with every Velora tax value. This is not a round trip."
+      }
+    },
+    "ITR4_44ADA": {
+      "form": "ITR-4",
+      "candidate": "docs/m6a_samples/ITR4_44ADA.candidate.json",
+      "candidate_sha256": "45e38635321c2faa888b6e8de70a94e6b8ddc808bb52efd06d2c93fe5032eb7f",
+      "applicable_utilities": [
+        "ITR4_AY_26-27_V1.2.xlsm",
+        "ITDe-Filing-2026 1.2.6"
+      ],
+      "import": "NOT_ATTEMPTED",
+      "offline_validation": "NOT_RUN",
+      "utility_computation_comparison": "NOT_RUN",
+      "regenerated_json": "NOT_GENERATED",
+      "semantic_comparison": "NOT_RUN",
+      "screenshots": [],
+      "reason": "NO_ISOLATED_WINDOWS_ENVIRONMENT",
+      "static_evidence": {
+        "file": "docs/benchmarks/m6a-utility-static-analysis.json",
+        "sha256": "621b2faad85aec341fbf68e1dfa54143f4513650113763412e6f56186bab8223",
+        "summary": "Every input field is read by the import routine. Derived fields are recomputed by workbook formulas, and a formula replay agrees with every Velora tax value. This is not a round trip."
+      }
+    }
+  },
+  "discrepancy_report": {
+    "file": "docs/m6a_utility_discrepancies.md",
+    "sha256": "292e58791206cc7be46e0b5d1b013a8104643a8105b56aec05a10cbc9603c9a3"
+  }
+}

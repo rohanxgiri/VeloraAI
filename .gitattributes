@@ -1,2 +1,7 @@
 # Keep generated reports byte-exact (no line-ending conversion or text diffs).
 *.pdf binary
+
+# Hash-pinned M6A evidence: keep the exact bytes on every checkout.
+docs/m6a_samples/*.json -text
+docs/benchmarks/m6a-*.json -text
+docs/m6a_utility_discrepancies.md -text

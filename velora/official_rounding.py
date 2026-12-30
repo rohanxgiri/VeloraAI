@@ -10,13 +10,20 @@ Authorities used:
   discarding paise.
 - ITR-1 / ITR-4 v1.2 Excel utility formulas (measured in M4C): cess and gross liability are
   rounded field by field with ROUND(x, 0), and the balance or refund with ROUND(x, -1).
-  The utility fills slab tax (TotalTaxPayable) through a macro, so its rounding is unverified.
+  The ITR-1 utility fills slab tax (TotalTaxPayable) through a VBA macro using VBA Round
+  (round half to even). The ITR-4 utility computes new-regime slab tax as six cumulative 5%
+  layers above Rs 4, 8, 12, 16, 20 and 24 lakh, each rounded with ROUND(x, 0), so it can
+  exceed the statutory slab tax by up to Rs 3 even when the statutory amount is whole.
+  Both were read statically from the v1.2 workbooks on 31 December 2026 and not executed.
 
 Outcomes:
 - EXACT: every value is already a whole rupee, so both representations are identical.
 - UTILITY_ROUNDED_CONSISTENT: intermediate fields are rounded as the utility rounds them,
   and the rounded balance and refund equal the statutory Section 288B amounts.
 - SLAB_TAX_ROUNDING_UNVERIFIED: slab tax has paise. Its utility rounding is not established.
+- UTILITY_SLAB_ROUNDING_DIVERGENCE: ITR-4 new regime only. The workbook's layered slab tax
+  differs from the statutory slab tax. Which value the portal expects is unverified, so the
+  export stays blocked.
 - ROUNDING_CONFLICT: the utility chain and Section 288B produce different balance or refund
   amounts (finding D1). The export stays blocked.
 """
@@ -25,7 +32,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 D = Decimal
 ZERO = D(0)
-POLICY_VERSION = "ay2026-27-official-rounding-v1"
+POLICY_VERSION = "ay2026-27-official-rounding-v2"
+ITR4_NEW_REGIME_LAYERS = (400_000, 800_000, 1_200_000, 1_600_000, 2_000_000, 2_400_000)
 
 
 def excel_round(value: Decimal, digits: int = 0) -> Decimal:
@@ -46,7 +54,13 @@ def whole(value) -> bool:
     return amount == amount.to_integral_value()
 
 
-def represent(result: dict) -> dict:
+def itr4_utility_slab_tax(total_income) -> Decimal:
+    """New-regime slab tax as the ITR-4 v1.2 workbook computes it (TaxCalc!E10:E15)."""
+    income = D(total_income)
+    return sum((excel_round(max(ZERO, income - D(floor)) * D("0.05")) for floor in ITR4_NEW_REGIME_LAYERS), ZERO)
+
+
+def represent(result: dict, form: str | None = None) -> dict:
     """Return the integer fields, the statutory comparison and a status for one computation."""
     tax, settlement = result["tax"], result["settlement"]
     credits = settlement["credits"]
@@ -66,6 +80,9 @@ def represent(result: dict) -> dict:
     exact_inputs = [slab, rebate, cess, gross, interest, paid, surcharge]
     findings = []
     literal = None
+    utility_slab = None
+    if form == "ITR-4" and result.get("regime") == "NEW" and whole(slab):
+        utility_slab = itr4_utility_slab_tax(result["income"]["total_taxable_income"])
     if surcharge != 0:
         findings.append("SURCHARGE_OUTSIDE_SCOPE")
     if not whole(slab) or not whole(rebate):
@@ -86,7 +103,10 @@ def represent(result: dict) -> dict:
             "NetTaxLiability": int(net), "TotalIntrstPay": int(interest), "TotTaxPlusIntrstPay": int(due),
             "TotalTaxesPaid": int(paid), "BalTaxPayable": int(balance), "RefundDue": int(refund),
         }
-        if all(whole(value) for value in exact_inputs):
+        if utility_slab is not None and utility_slab != slab:
+            status = "UTILITY_SLAB_ROUNDING_DIVERGENCE"
+            findings.append(status)
+        elif all(whole(value) for value in exact_inputs):
             status = "EXACT"
         elif balance == statutory["balance_payable"] and refund == statutory["refund"]:
             status = "UTILITY_ROUNDED_CONSISTENT"
@@ -101,6 +121,8 @@ def represent(result: dict) -> dict:
         "literal_rule_105_106": literal,
         "statutory_section_288b": {"BalTaxPayable": int(statutory["balance_payable"]),
                                    "RefundDue": int(statutory["refund"])},
+        "utility_slab_tax": None if utility_slab is None else {
+            "statutory": int(slab), "itr4_workbook_layers": int(utility_slab)},
     }
     return {"policy_version": POLICY_VERSION, "status": status, "findings": findings,
             "fields": official, "comparison": comparison,
