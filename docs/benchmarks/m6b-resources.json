@@ -1,0 +1,62 @@
+{
+  "purpose": "M6B resource measurement of synchronous PDF ingestion",
+  "limits": {
+    "max_bytes": 15728640,
+    "max_pages": 100,
+    "files_per_batch": 10
+  },
+  "machine": {
+    "python": "3.12.14",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 16,
+    "system": "Windows"
+  },
+  "results": [
+    {
+      "case": "1 page, ordinary certificate",
+      "bytes": 6514,
+      "pages": 1,
+      "status": "NATIVE_EXTRACTED",
+      "seconds": 0.1,
+      "rss_growth_mib": 5.3,
+      "process_peak_working_set_mib": 57.5
+    },
+    {
+      "case": "10 pages, dense text",
+      "bytes": 181999,
+      "pages": 10,
+      "status": "NATIVE_EXTRACTED",
+      "seconds": 3.38,
+      "rss_growth_mib": 13.1,
+      "process_peak_working_set_mib": 78.4
+    },
+    {
+      "case": "100 pages, dense text (page limit)",
+      "bytes": 1812152,
+      "pages": 100,
+      "status": "NATIVE_EXTRACTED",
+      "seconds": 35.23,
+      "rss_growth_mib": 9.3,
+      "process_peak_working_set_mib": 88.0
+    },
+    {
+      "case": "101 pages (over the page limit)",
+      "bytes": 104390,
+      "pages": 0,
+      "status": "FAILED",
+      "seconds": 0.03,
+      "rss_growth_mib": 0.0,
+      "process_peak_working_set_mib": 88.0
+    },
+    {
+      "case": "100 pages, light text",
+      "bytes": 168951,
+      "pages": 100,
+      "status": "NATIVE_EXTRACTED",
+      "seconds": 2.17,
+      "rss_growth_mib": -0.8,
+      "process_peak_working_set_mib": 88.0
+    }
+  ],
+  "note": "Times are single-threaded wall-clock on the development host and vary between machines."
+}

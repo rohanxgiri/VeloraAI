@@ -293,6 +293,20 @@ The M4C checks include a separate reference calculator, assessment-year fixtures
 
 The current report marks superseded final versions and the assigned CA can obtain the recorded as-finalized view when a release attestation exists. Return evidence and review state remain versioned. [M4C verification and frontend handoff](docs/m4c.md)
 
+## Review production readiness
+
+M6B is an independent review of the integrated system. It records open findings, verified controls, a threat model and the changes a hosted deployment would need. **Velora is not ready for real taxpayer data or a hosted deployment.** Each confirmed finding has a regression test that asserts the corrected behaviour and is marked `expectedFailure` until it is fixed.
+
+```powershell
+& $python -m unittest tests.test_m6b_readiness -v
+& $python scripts/benchmark_m6b_resources.py docs/benchmarks/m6b-resources.json
+& $python -I scripts/audit_frontend_lockfile.py frontend/pnpm-lock.yaml $env:TEMP\frontend-osv.json
+```
+
+Set `VELORA_TEST_POSTGRES_URL` to include the database role check. The benchmark needs `requirements-ocr.txt`. The lockfile audit sends package names and versions to api.osv.dev.
+
+[Audit](docs/production_readiness_audit.md) · [Threat model](docs/security_threat_model.md) · [Deployment readiness](docs/deployment_readiness.md) · [Handoff](docs/m6b_agent_handoff.md)
+
 ## Run the CA workspace
 
 Start the local synthetic API using the [database and principal setup](#configure-and-start). The browser uses the CA token from that setup. PostgreSQL is preferred. SQLite is supported for local development and the browser regression suite.

@@ -1,0 +1,29 @@
+{
+  "purpose": "M6B dependency vulnerability audit",
+  "performed_on": "2026-12-31",
+  "python": {
+    "tool": "pip-audit 2.10.1 against the installed project virtual environment (PyPI advisory service)",
+    "packages": 61,
+    "vulnerable": [
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "advisories": [
+          "CVE-2026-137940",
+          "GHSA-rr9w-vmjp-9cg9"
+        ],
+        "fix_versions": [],
+        "reachability": "Not reachable: Velora does not import PIL.ImageMath."
+      }
+    ],
+    "hash_pinned_requirements": false
+  },
+  "frontend": {
+    "tool": "scripts/audit_frontend_lockfile.py (OSV querybatch, npm ecosystem)",
+    "lockfile": "frontend/pnpm-lock.yaml",
+    "packages": 195,
+    "vulnerable": [],
+    "lockfile_integrity_hashes": true
+  },
+  "note": "Advisory databases change daily. Rerun before every release; this file records one point in time."
+}
