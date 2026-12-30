@@ -249,7 +249,29 @@ $env:VELORA_ITR_SCHEMA_DIR = '.velora-dev/m3/official'
 & $python -m unittest discover -s tests -p test_return.py -v
 ```
 
-Without the schema files the deterministic internal validation still runs and reports the missing artifact. Internal JSON, text summaries, and PDF reports are available through scoped case endpoints. Official ITR JSON export remains blocked pending complete utility verification. [Field mappings and validation](docs/return_field_mapping.md)
+Without the schema files the deterministic internal validation still runs and reports the missing artifact. Internal JSON, text summaries, and PDF reports are available through scoped case endpoints. Official ITR JSON export is gated separately, as described in the next section. [Field mappings and validation](docs/return_field_mapping.md)
+
+## Evaluate official ITR export
+
+M6A generates official AY 2026–27 ITR-1 and ITR-4 JSON for finalized drafts. Separate gates control export: the schema, the CBDT validation rules, the rounding policy, the filing window, taxpayer confirmation, an operator-held ITD software registration and a per-scenario capability registry. **Export is disabled in the shipped configuration.** Velora has no ITD software identity, and the registry records no verified utility round trip. Velora never files or submits a return.
+
+```powershell
+$env:VELORA_ITR_SCHEMA_DIR = '.velora-dev/m3/official'
+& $python -m unittest discover -s tests -p test_m6a.py -v
+```
+
+| Endpoint (under `/cases/{case_id}/return/drafts/{draft_id}`) | Purpose |
+| --- | --- |
+| `GET /official` | The CA reads capability levels, gates, blockers, field coverage and the rounding comparison. |
+| `GET /official/candidate` | The CA downloads a `NOT-FOR-FILING` candidate without creation metadata, for offline utility comparison. |
+| `GET` and `POST /official/taxpayer-confirmation` | The client confirms the exact representation hash for the finalized draft. |
+| `POST /official/exports`, `GET /official/exports`, `GET /official/exports/{export_id}` | The CA creates, lists and downloads immutable, re-verified export snapshots. |
+
+`VELORA_ITD_SOFTWARE_REGISTRATION` names the deploying organization's registration JSON. Leave it unset unless the organization holds a genuine identifier. `VELORA_OFFICIAL_CAPABILITY_REGISTRY` overrides the default [capability registry](docs/official-export-capabilities-ay2026-27.json). To regenerate the [field mapping](docs/m6a_field_mapping.md):
+1. Set `VELORA_M6A_ARTIFACT_DIR` and run the M6A tests.
+2. Run `python scripts/generate_m6a_field_mapping.py <artifact dir> $env:VELORA_ITR_SCHEMA_DIR docs/m6a_field_mapping.md`.
+
+[M6A report and manual utility verification](docs/m6a.md) · [Integration handoff](docs/m6a_agent_handoff.md)
 
 ## Run independent QA
 

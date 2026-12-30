@@ -516,8 +516,13 @@ def project_credit(mapping: Mapping, field: str, entry: dict, detail: dict, inde
         mapping.schedule_value(field, base + suffix, value, money=monetary)
 
 
-def compose_draft(*, computation: dict, versions: dict, declaration: dict | None,
-                  expected_pan: str | None, groups: list[dict], stale_sources: list[str]) -> dict:
+def compose_draft(**inputs) -> dict:
+    return compose(**inputs)[0]
+
+
+def compose(*, computation: dict, versions: dict, declaration: dict | None,
+            expected_pan: str | None, groups: list[dict], stale_sources: list[str]) -> tuple[dict, dict]:
+    """Return the internal draft record and its unredacted official field projection."""
     form, approved = computation["target_form"], computation["result"]
     declarations = computation["declarations"]["declarations"]
     d = declaration["details"] if declaration else {}
@@ -554,4 +559,4 @@ def compose_draft(*, computation: dict, versions: dict, declaration: dict | None
             "versions": versions, "fields": builder.fields, "evidence_groups": evidence, "declaration": declaration,
             "computation": approved, "eligibility": computation["eligibility"], "credit_schedule": credits,
             "validation": {"findings": list(builder.findings.values()), "schema": schema},
-            "statutory_sources": official + computation.get("statutory_sources", [])}
+            "statutory_sources": official + computation.get("statutory_sources", [])}, builder.projection

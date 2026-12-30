@@ -823,6 +823,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cases/{case_id}/return/drafts/{draft_id}/official": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Official Evaluation */
+        get: operations["get_official_evaluation_cases__case_id__return_drafts__draft_id__official_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cases/{case_id}/return/drafts/{draft_id}/official/candidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download Official Candidate */
+        get: operations["download_official_candidate_cases__case_id__return_drafts__draft_id__official_candidate_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cases/{case_id}/return/drafts/{draft_id}/official/taxpayer-confirmation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Taxpayer Confirmation */
+        get: operations["get_taxpayer_confirmation_cases__case_id__return_drafts__draft_id__official_taxpayer_confirmation_get"];
+        put?: never;
+        /** Confirm Official Representation */
+        post: operations["confirm_official_representation_cases__case_id__return_drafts__draft_id__official_taxpayer_confirmation_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cases/{case_id}/return/drafts/{draft_id}/official/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Official Exports */
+        get: operations["list_official_exports_cases__case_id__return_drafts__draft_id__official_exports_get"];
+        put?: never;
+        /** Create Official Export */
+        post: operations["create_official_export_cases__case_id__return_drafts__draft_id__official_exports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cases/{case_id}/return/drafts/{draft_id}/official/exports/{export_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download Official Export */
+        get: operations["download_official_export_cases__case_id__return_drafts__draft_id__official_exports__export_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cases/{case_id}/knowledge/index": {
         parameters: {
             query?: never;
@@ -1381,6 +1468,15 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** ExportGate */
+        ExportGate: {
+            /** Id */
+            id: string;
+            /** Passed */
+            passed: boolean;
+            /** Message */
+            message: string;
+        };
         /** FieldDecision */
         FieldDecision: {
             /** Field */
@@ -1456,6 +1552,15 @@ export interface components {
              * @enum {string}
              */
             strategy: "HYBRID" | "SEMANTIC" | "KEYWORD";
+        };
+        /** OfficialExportRequest */
+        OfficialExportRequest: {
+            /** Intermediary City */
+            intermediary_city: string;
+            /** Reason */
+            reason: string;
+            /** Acknowledged Warnings */
+            acknowledged_warnings?: "BALANCE_PAYABLE_SECTION_140A"[];
         };
         /** Page[ActivityItem] */
         Page_ActivityItem_: {
@@ -1783,19 +1888,29 @@ export interface components {
             human_summary: boolean;
             /** Pdf Report */
             pdf_report: boolean;
-            /**
-             * Official Itr Json
-             * @constant
-             */
-            official_itr_json: false;
+            /** Official Itr Json */
+            official_itr_json: boolean;
             /**
              * Official Export Status
-             * @constant
+             * @enum {string}
              */
-            official_export_status: "BLOCKED_UNVERIFIED";
+            official_export_status: "BLOCKED_UNVERIFIED" | "AVAILABLE" | "NOT_EVALUATED";
             official_schema: components["schemas"]["ProjectionCheck"] | null;
             /** Official Blockers */
             official_blockers: string[];
+            /**
+             * Government Filing
+             * @constant
+             */
+            government_filing: "UNSUPPORTED";
+            /** Scenario */
+            scenario: string | null;
+            /** Levels */
+            levels?: {
+                [key: string]: unknown;
+            } | null;
+            /** Gates */
+            gates?: components["schemas"]["ExportGate"][] | null;
         };
         /** ReturnField */
         ReturnField: {
@@ -1893,11 +2008,8 @@ export interface components {
             stale: boolean;
             /** Internal Finalization Allowed */
             internal_finalization_allowed: boolean;
-            /**
-             * Official Export Allowed
-             * @constant
-             */
-            official_export_allowed: false;
+            /** Official Export Allowed */
+            official_export_allowed: boolean;
             /**
              * Filing Ready
              * @constant
@@ -2001,6 +2113,20 @@ export interface components {
             revision: number;
             /** Page */
             page?: number | null;
+        };
+        /** TaxpayerConfirmation */
+        TaxpayerConfirmation: {
+            /** Draft Version */
+            draft_version: number;
+            /** Body Sha256 */
+            body_sha256: string;
+            /**
+             * Statement Version
+             * @constant
+             */
+            statement_version: "M6A-TAXPAYER-1";
+            /** Accepted */
+            accepted: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -3918,6 +4044,250 @@ export interface operations {
             path: {
                 case_id: string;
                 draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_official_evaluation_cases__case_id__return_drafts__draft_id__official_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_official_candidate_cases__case_id__return_drafts__draft_id__official_candidate_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_taxpayer_confirmation_cases__case_id__return_drafts__draft_id__official_taxpayer_confirmation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_official_representation_cases__case_id__return_drafts__draft_id__official_taxpayer_confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxpayerConfirmation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_official_exports_cases__case_id__return_drafts__draft_id__official_exports_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_official_export_cases__case_id__return_drafts__draft_id__official_exports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfficialExportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_official_export_cases__case_id__return_drafts__draft_id__official_exports__export_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+                draft_id: string;
+                export_id: string;
             };
             cookie?: never;
         };

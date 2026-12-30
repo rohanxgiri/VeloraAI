@@ -22,6 +22,9 @@ class RouteAuthorization(unittest.TestCase):
         "/cases/{case_id}/return/drafts/{draft_id}/summary",
         "/cases/{case_id}/return/drafts/{draft_id}/report",
         "/cases/{case_id}/return/drafts/{draft_id}/export",
+        # M6A: the assigned taxpayer reads and records the confirmation of a finalized draft.
+        # The handler requires finalization for clients and the CLIENT role to record it.
+        "/cases/{case_id}/return/drafts/{draft_id}/official/taxpayer-confirmation",
     }
 
     def test_every_case_route_resolves_the_case_through_the_actor(self):

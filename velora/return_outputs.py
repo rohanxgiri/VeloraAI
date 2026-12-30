@@ -46,14 +46,24 @@ class ReturnFieldDetail(ReturnField):
     evidence: dict[str, list[dict]]
 
 
+class ExportGate(BaseModel):
+    id: str
+    passed: bool
+    message: str
+
+
 class ReturnExportCapabilities(BaseModel):
     internal_json: bool
     human_summary: bool
     pdf_report: bool
-    official_itr_json: Literal[False]
-    official_export_status: Literal["BLOCKED_UNVERIFIED"]
+    official_itr_json: bool
+    official_export_status: Literal["BLOCKED_UNVERIFIED", "AVAILABLE", "NOT_EVALUATED"]
     official_schema: ProjectionCheck | None
     official_blockers: list[str]
+    government_filing: Literal["UNSUPPORTED"]
+    scenario: str | None
+    levels: dict | None = None
+    gates: list[ExportGate] | None = None
 
 
 class DraftSummary(BaseModel):
@@ -110,7 +120,7 @@ class ReturnReadiness(BaseModel):
     status: str
     stale: bool
     internal_finalization_allowed: bool
-    official_export_allowed: Literal[False]
+    official_export_allowed: bool
     filing_ready: Literal[False]
 
 
