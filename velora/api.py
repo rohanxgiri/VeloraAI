@@ -57,7 +57,10 @@ from .return_outputs import (
 )
 from .return_report import render_pdf as render_return_pdf, summary_text as return_summary_text
 from .return_privacy import private_field_view
-from .return_schema import export_capability as return_export_capability
+from .official_capability import capability as return_export_capability
+from . import official_export
+from .official_inputs import OfficialExportRequest, TaxpayerConfirmation
+from .official_models import OfficialExportRow
 from .structured import document_fields
 from .tax_case import (
     computation_view, context as tax_context, current_sources, latest_computation, latest_declaration,
@@ -1076,23 +1079,173 @@ def download_return_report(case_id: UUID, draft_id: UUID, request: Request, acto
 def get_return_export_capabilities(case_id: UUID, draft_id: UUID, request: Request, actor: Actor) -> dict:
     require_ca(actor)
     with Session(request.app.state.engine) as session:
-        draft, _ = return_artifact(session, case_id, draft_id, actor)
-        return return_export_capability(draft.record["validation"]["schema"])
+        case = case_for(session, case_id, actor)
+        draft = return_draft_for(session, case, draft_id)
+        evaluation = official_export.evaluate(session, case, draft)
+        return return_export_capability(draft.record, draft.record["validation"]["schema"], evaluation)
+
+
+def official_download_headers(row: OfficialExportRow) -> dict:
+    synthetic = row.provenance["software_registration"]["environment"] != "PRODUCTION"
+    suffix = "-SYNTHETIC-TEST-ONLY" if synthetic else ""
+    filename = f"{row.form}-AY2026-27-v{row.version}{suffix}.json"
+    return {"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff", "X-Velora-Export-Sha256": row.sha256,
+            "X-Velora-Synthetic-Metadata": str(synthetic).lower(), "X-Velora-Government-Filing": "unsupported"}
+
+
+def official_refusal(session: Session, case: CaseRow, actor: Principal, draft: ReturnDraftRow,
+                     error: official_export.ExportRefused, event: str) -> JSONResponse:
+    evaluation = official_export.public(error.evaluation)
+    audit(session, case, actor.id, event, draft_id=draft.id, blockers=evaluation["blockers"])
+    return JSONResponse({"detail": {"message": str(error), "blockers": evaluation["blockers"],
+                                    "warnings": evaluation["warnings"],
+                                    "levels": evaluation["levels"], "gates": evaluation["gates"],
+                                    "official_itr_json": False}}, status_code=409)
 
 
 @app.get("/cases/{case_id}/return/drafts/{draft_id}/export")
 def export_return(case_id: UUID, draft_id: UUID, request: Request, actor: Actor,
                   format: Literal["internal", "summary", "official"] = "internal") -> Response:
+    if format == "official":
+        return export_official_format(case_id, draft_id, request, actor)
     with Session(request.app.state.engine) as session:
         draft, state = return_artifact(session, case_id, draft_id, actor)
         if format == "summary":
             return PlainTextResponse(return_summary_text(draft.record, state, draft.version),
                                      headers=return_download_headers(draft, state, "txt"))
         require_ca(actor)
-        if format == "official":
-            raise HTTPException(409, detail=return_export_capability(draft.record["validation"]["schema"]))
         data = {"format": "VELORA_INTERNAL_RETURN", "filing_ready": False, "draft": return_draft_view(draft, state)}
         return JSONResponse(data, headers=return_download_headers(draft, state, "json"))
+
+
+def export_official_format(case_id: UUID, draft_id: UUID, request: Request, actor: Principal) -> Response:
+    """Serve the newest current official snapshot, or explain with HTTP 409 why none is available."""
+    with Session(request.app.state.engine) as session, session.begin():
+        draft, _ = return_artifact(session, case_id, draft_id, actor)
+        require_ca(actor)
+        case = case_for(session, case_id, actor, write=True)
+        rows = session.scalars(select(OfficialExportRow).where(OfficialExportRow.draft_id == draft.id)
+                               .order_by(OfficialExportRow.version.desc())).all()
+        for row in rows:
+            if official_export.verify(session, case, row)["current"]:
+                audit(session, case, actor.id, "OFFICIAL_EXPORT_DOWNLOADED", draft_id=draft.id, export_id=row.id,
+                      sha256=row.sha256)
+                return Response(row.content, media_type="application/json", headers=official_download_headers(row))
+        evaluation = official_export.evaluate(session, case, draft)
+        detail = return_export_capability(draft.record, draft.record["validation"]["schema"], evaluation)
+        if detail["official_itr_json"]:
+            detail |= {"official_itr_json": False, "official_blockers": ["OFFICIAL_EXPORT_NOT_CREATED"]}
+        return JSONResponse({"detail": detail}, status_code=409)
+
+
+@app.get("/cases/{case_id}/return/drafts/{draft_id}/official")
+def get_official_evaluation(case_id: UUID, draft_id: UUID, request: Request, actor: Actor) -> dict:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session:
+        case = case_for(session, case_id, actor)
+        draft = return_draft_for(session, case, draft_id)
+        return official_export.public(official_export.evaluate(session, case, draft))
+
+
+@app.get("/cases/{case_id}/return/drafts/{draft_id}/official/candidate")
+def download_official_candidate(case_id: UUID, draft_id: UUID, request: Request, actor: Actor) -> Response:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session, session.begin():
+        case = case_for(session, case_id, actor, write=True)
+        draft = return_draft_for(session, case, draft_id)
+        try:
+            content, evaluation = official_export.candidate(session, case, draft)
+        except official_export.ExportRefused as error:
+            return official_refusal(session, case, actor, draft, error, "OFFICIAL_CANDIDATE_REFUSED")
+        digest = sha256(content.encode()).hexdigest()
+        audit(session, case, actor.id, "OFFICIAL_CANDIDATE_DOWNLOADED", draft_id=draft.id, sha256=digest)
+        filename = f"{draft.record['form']}-AY2026-27-v{draft.version}-utility-verification-candidate-NOT-FOR-FILING.json"
+        return Response(content, media_type="application/json", headers={
+            "Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff", "X-Velora-Export-Sha256": digest,
+            "X-Velora-Official-Export": "false", "X-Velora-Government-Filing": "unsupported"})
+
+
+@app.get("/cases/{case_id}/return/drafts/{draft_id}/official/taxpayer-confirmation")
+def get_taxpayer_confirmation(case_id: UUID, draft_id: UUID, request: Request, actor: Actor) -> dict:
+    with Session(request.app.state.engine) as session:
+        draft, _ = return_artifact(session, case_id, draft_id, actor)
+        case = case_for(session, case_id, actor)
+        return official_export.statement_view(official_export.evaluate(session, case, draft))
+
+
+@app.post("/cases/{case_id}/return/drafts/{draft_id}/official/taxpayer-confirmation", max_body_size=MAX_JSON_BYTES)
+def confirm_official_representation(case_id: UUID, draft_id: UUID, payload: TaxpayerConfirmation,
+                                    request: Request, actor: Actor) -> dict:
+    if actor.role != "CLIENT":
+        raise HTTPException(403, "Only the assigned taxpayer can confirm the official representation.")
+    if not payload.accepted:
+        raise HTTPException(422, "Accept the statement to record a confirmation.")
+    with Session(request.app.state.engine) as session, session.begin():
+        case = case_for(session, case_id, actor, write=True)
+        draft = return_draft_for(session, case, draft_id)
+        try:
+            row, changed = official_export.confirm(session, case, draft, actor.id, payload.draft_version,
+                                                   payload.body_sha256)
+        except official_export.ExportRefused as error:
+            return official_refusal(session, case, actor, draft, error, "OFFICIAL_CONFIRMATION_REFUSED")
+        if changed:
+            audit(session, case, actor.id, "OFFICIAL_TAXPAYER_CONFIRMATION_RECORDED", draft_id=draft.id,
+                  confirmation_id=row.id, body_sha256=row.body_sha256)
+        return official_export.statement_view(official_export.evaluate(session, case, draft))
+
+
+@app.post("/cases/{case_id}/return/drafts/{draft_id}/official/exports", max_body_size=MAX_JSON_BYTES)
+def create_official_export(case_id: UUID, draft_id: UUID, payload: OfficialExportRequest,
+                           request: Request, actor: Actor) -> Response:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session, session.begin():
+        case = case_for(session, case_id, actor, write=True)
+        draft = return_draft_for(session, case, draft_id)
+        try:
+            row, changed, _ = official_export.create(session, case, draft, actor.id, payload.intermediary_city,
+                                                     acknowledged=payload.acknowledged_warnings)
+        except official_export.ExportRefused as error:
+            return official_refusal(session, case, actor, draft, error, "OFFICIAL_EXPORT_REFUSED")
+        if changed:
+            audit(session, case, actor.id, "OFFICIAL_EXPORT_CREATED", draft_id=draft.id, export_id=row.id,
+                  version=row.version, sha256=row.sha256, scenario=row.scenario, reason=payload.reason,
+                  acknowledged_warnings=sorted(payload.acknowledged_warnings))
+        return JSONResponse(official_export.export_view(row), status_code=201 if changed else 200)
+
+
+@app.get("/cases/{case_id}/return/drafts/{draft_id}/official/exports")
+def list_official_exports(case_id: UUID, draft_id: UUID, request: Request, actor: Actor,
+                          limit: Limit = 25, offset: Offset = 0) -> dict:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session:
+        case = case_for(session, case_id, actor)
+        draft = return_draft_for(session, case, draft_id)
+        rows = select(OfficialExportRow).where(OfficialExportRow.draft_id == draft.id).order_by(
+            OfficialExportRow.version.desc())
+        return page_of(session, rows, lambda row: official_export.export_view(
+            row, official_export.verify(session, case, row)), limit, offset)
+
+
+@app.get("/cases/{case_id}/return/drafts/{draft_id}/official/exports/{export_id}")
+def download_official_export(case_id: UUID, draft_id: UUID, export_id: UUID, request: Request, actor: Actor) -> Response:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session, session.begin():
+        case = case_for(session, case_id, actor, write=True)
+        draft = return_draft_for(session, case, draft_id)
+        row = session.scalar(select(OfficialExportRow).where(OfficialExportRow.id == str(export_id),
+                                                             OfficialExportRow.draft_id == draft.id))
+        if row is None:
+            raise HTTPException(404, "Official export not found.")
+        verification = official_export.verify(session, case, row)
+        if not verification["current"]:
+            audit(session, case, actor.id, "OFFICIAL_EXPORT_DOWNLOAD_REFUSED", draft_id=draft.id, export_id=row.id,
+                  blockers=verification["blockers"], checks=verification["checks"])
+            return JSONResponse({"detail": {"message": "This official export is superseded or no longer passes its gates.",
+                                            **official_export.export_view(row, verification)}}, status_code=409)
+        audit(session, case, actor.id, "OFFICIAL_EXPORT_DOWNLOADED", draft_id=draft.id, export_id=row.id, sha256=row.sha256)
+        return Response(row.content, media_type="application/json", headers=official_download_headers(row))
 
 
 def knowledge_scope(case: CaseRow, actor: Principal) -> Scope:

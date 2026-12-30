@@ -12,8 +12,10 @@ from .reconciliation import digest, money
 from .register_artifacts import RETURN_REGISTER, register_digest
 from .return_evidence import evidence_status
 from .return_mapping import compose_draft
+from .official_models import OfficialExportRow
 from .return_models import ReturnDeclarationRow, ReturnDraftRow, ReturnReviewRow
-from .return_schema import MAPPING_VERSION, export_capability, load_schema
+from .official_capability import capability as export_capability
+from .return_schema import MAPPING_VERSION, load_schema
 from .return_privacy import minimise_draft
 from .tax_case import TaxContext, context as tax_context, current_sources, latest_computation, review_status
 from .tax_models import TaxComputationRow
@@ -234,7 +236,7 @@ def summary(draft: ReturnDraftRow, state: dict) -> dict:
 
 def draft_view(draft: ReturnDraftRow, state: dict) -> dict:
     return {**minimise_draft(draft.record), **summary(draft, state),
-            "export_capabilities": export_capability(draft.record["validation"]["schema"])}
+            "export_capabilities": export_capability(draft.record, draft.record["validation"]["schema"])}
 
 
 def readiness(session: Session, case: CaseRow) -> tuple[dict, dict | None]:
@@ -248,7 +250,9 @@ def readiness(session: Session, case: CaseRow) -> tuple[dict, dict | None]:
               "draft_id": draft.id if draft else None, "draft_version": draft.version if draft else None,
               "status": state["status"] if state else "NOT_GENERATED", "stale": state["stale"] if state else False,
               "internal_finalization_allowed": state["internal_finalization_allowed"] if state else False,
-              "official_export_allowed": False, "filing_ready": False}
+              "official_export_allowed": bool(state and state["finalization"] and not state["stale"] and session.scalar(
+                  select(OfficialExportRow.id).where(OfficialExportRow.draft_id == draft.id).limit(1))),
+              "filing_ready": False}
     return result, state
 
 

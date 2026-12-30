@@ -1,0 +1,31 @@
+{
+  "assessment_year": "2026-27",
+  "registry_version": "m6a-1",
+  "environment": "PRODUCTION",
+  "recorded_on": "2026-12-30",
+  "government_filing": "UNSUPPORTED",
+  "note": "Export opens for a scenario only after an official offline utility round trip is recorded here with its evidence. A schema pass alone never opens it.",
+  "scenarios": {
+    "ITR1_SALARY_INTEREST": {
+      "form": "ITR-1",
+      "internal_draft": "AVAILABLE",
+      "official_representation": "IMPLEMENTED",
+      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
+      "export": "DISABLED"
+    },
+    "ITR4_44AD": {
+      "form": "ITR-4",
+      "internal_draft": "AVAILABLE",
+      "official_representation": "IMPLEMENTED",
+      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
+      "export": "DISABLED"
+    },
+    "ITR4_44ADA": {
+      "form": "ITR-4",
+      "internal_draft": "AVAILABLE",
+      "official_representation": "IMPLEMENTED",
+      "utility_round_trip": {"status": "NOT_DEMONSTRATED", "utility": null, "assessment_year": null, "performed_on": null, "evidence_sha256": null},
+      "export": "DISABLED"
+    }
+  }
+}
