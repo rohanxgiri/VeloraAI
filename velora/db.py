@@ -29,6 +29,18 @@ class Base(DeclarativeBase):
     pass
 
 
+WORKSPACE_CLIENT_PREFIX = "workspace-"
+
+
+class WorkspaceClientRow(Base):
+    __tablename__ = "workspace_clients"
+
+    ca_id: Mapped[str] = mapped_column(String(48), primary_key=True)
+    id: Mapped[str] = mapped_column(String(48), primary_key=True)
+    display_name: Mapped[str] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
 class CaseRow(Base):
     __tablename__ = "cases"
     __table_args__ = (UniqueConstraint("ca_id", "client_id", "assessment_year", "target_form"),)

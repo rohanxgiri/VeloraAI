@@ -23,6 +23,16 @@ $env:VELORA_OCR_PROVIDER = 'rapidocr'
 
 With uv, use `uv pip install --python .venv/Scripts/python.exe -r requirements-ocr.txt`. Select the OCR provider in the same shell that starts Uvicorn. The health endpoint reports the selected local engine and versions.
 
+## Install agent workflow skills
+
+From the project root, install the JSMastery workflow skills for Codex and Claude Code.
+
+```powershell
+npx skills@latest add jsmastery-pro/skills --agent claude-code codex --skill '*' --yes
+```
+
+The installer writes the skills to `.agents/skills`, links them from `.claude/skills`, and records their source in `skills-lock.json`. Restart Claude Code if it was open during installation.
+
 ## Configure and start
 
 Run these commands in the same PowerShell session. They generate separate tokens for the synthetic CA and client. Keep the tokens with this local session.
@@ -274,3 +284,26 @@ The M4C checks include a separate reference calculator, assessment-year fixtures
 ```
 
 The current report marks superseded final versions and the assigned CA can obtain the recorded as-finalized view when a release attestation exists. Return evidence and review state remain versioned. [M4C verification and frontend handoff](docs/m4c.md)
+
+## Run the CA workspace
+
+Start the local synthetic API using the [database and principal setup](#configure-and-start). The browser uses the CA token from that setup. PostgreSQL is preferred. SQLite is supported for local development and the browser regression suite.
+
+In a second terminal with Node.js 22.12 or newer from the 22 line, or Node.js 24 or newer, and pnpm 11, run from the project root.
+
+```powershell
+Set-Location frontend
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [the local workspace](http://127.0.0.1:5173). The Vite proxy forwards `/api` to `http://127.0.0.1:8000`. For a different backend port, set `VELORA_FRONTEND_API_ORIGIN` to its numeric loopback HTTP origin before starting Vite. On a fresh database, use **New client**, open the client and select **New case**. For a populated synthetic walkthrough, see the verification instructions.
+
+```powershell
+pnpm api:check
+pnpm build
+pnpm exec playwright install chromium
+pnpm test
+```
+
+`pnpm test` starts a disposable local API, seeds synthetic clients through HTTP and shuts down both test servers. You can use an installed Chromium or Chrome binary by setting `VELORA_TEST_BROWSER` to its absolute path. Run `pnpm api:generate` after changing the API contract. [M5A setup and design system](docs/m5a.md) · [Frontend roadmap](docs/frontend_roadmap.md)

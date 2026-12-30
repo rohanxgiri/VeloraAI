@@ -17,7 +17,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -30,7 +30,8 @@ from .api_models import (
     ProfileUpdate, Review, Revision, Role,
 )
 from .assistant import answer
-from .db import AuditRow, CaseRow, DocumentRow, NotificationRow, iso_time, new_id, open_database, utc_now
+from .db import (AuditRow, CaseRow, DocumentRow, NotificationRow, WORKSPACE_CLIENT_PREFIX,
+                 WorkspaceClientRow, iso_time, new_id, open_database, utc_now)
 from .financial_models import (
     CaResolutionRow, ConsolidatedFactRow, FinancialObservationRow, FinancialSnapshotRow, FinancialSourceRow,
     ReconciliationConflictRow, ReconciliationGroupRow,
@@ -71,6 +72,11 @@ from .tax_explain import official_citations
 from .tax_models import TaxComputationRow, TaxDeclarationRow, TaxReviewRow
 from .tax_rules import AY, VERSION as TAX_RULESET
 from .workflow import ReviewConflict, apply_field_review, apply_review, audit, evaluate
+from .workspace import (
+    ActivityItem, AssistantReply, CaseDetail, CaseView, ClientCreate, ClientSearch, ClientSummary, DocumentSummary,
+    Page, SafeProfileUpdate, WorkspaceCase, WorkspaceCounts, WorkspaceSession, case_query, case_summary, client_ids,
+    client_summary, directory_query,
+)
 
 LOGGER = logging.getLogger(__name__)
 MAX_FILES = 10
@@ -118,6 +124,8 @@ def load_principals() -> dict[bytes, Principal]:
         identities: set[str] = set()
         for entry in config:
             item = PrincipalConfig.model_validate(entry)
+            if item.id.startswith(WORKSPACE_CLIENT_PREFIX):
+                raise ValueError
             if len(item.token) < 32 or not item.token.isascii() or not item.token.isalnum():
                 raise ValueError
             digest = sha256(item.token.encode("ascii")).digest()
@@ -181,10 +189,18 @@ async def lifespan(app: FastAPI):
         engine.dispose()
 
 
-app = FastAPI(title="Velora AI", version="0.4.0", lifespan=lifespan,
+app = FastAPI(title="Velora AI", version="0.5.0", lifespan=lifespan,
               description="Local synthetic evidence, tax computation, and internal return preparation.",
               max_body_size=MAX_BATCH_BYTES,
               telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False})
+
+
+@app.middleware("http")
+async def private_workspace_responses(request: Request, call_next):
+    response = await call_next(request)
+    if "authorization" in request.headers or request.url.path.startswith("/workspace/"):
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 @app.exception_handler(RequestValidationError)
@@ -290,14 +306,141 @@ def health(request: Request) -> dict:
             "database": "POSTGRESQL" if engine.dialect.name == "postgresql" else "SQLITE_DEVELOPMENT_ONLY"}
 
 
-@app.post("/cases", status_code=201, max_body_size=MAX_JSON_BYTES)
+@app.get("/workspace/session", response_model=WorkspaceSession)
+def workspace_session(actor: Actor) -> dict:
+    require_ca(actor)
+    return {"id": actor.id, "role": actor.role, "mode": "LOCAL_SYNTHETIC_ONLY"}
+
+
+@app.get("/workspace/counts", response_model=WorkspaceCounts)
+def workspace_counts(request: Request, actor: Actor) -> dict:
+    require_ca(actor)
+    with Session(request.app.state.engine) as session:
+        return {"clients": session.scalar(select(func.count()).select_from(client_ids(actor.id))),
+                "cases": session.scalar(select(func.count()).select_from(CaseRow).where(CaseRow.ca_id == actor.id))}
+
+
+@app.get("/workspace/clients", response_model=Page[ClientSummary])
+def list_workspace_clients(request: Request, actor: Actor,
+                           has_cases: bool | None = None, limit: Limit = 30, offset: Offset = 0) -> dict:
+    return workspace_clients_page(request, actor, "", has_cases, limit, offset)
+
+
+@app.post("/workspace/clients/search", response_model=Page[ClientSummary], max_body_size=MAX_JSON_BYTES)
+def search_workspace_clients(payload: ClientSearch, request: Request, actor: Actor,
+                             has_cases: bool | None = None, limit: Limit = 30, offset: Offset = 0) -> dict:
+    return workspace_clients_page(request, actor, payload.name_or_reference, has_cases, limit, offset)
+
+
+def workspace_clients_page(request: Request, actor: Principal, search: str,
+                           has_cases: bool | None, limit: int, offset: int) -> dict:
+    require_ca(actor)
+    statement, client_id, name, case_count = directory_query(actor.id)
+    if search:
+        statement = statement.where(name.icontains(search, autoescape=True) | client_id.icontains(search, autoescape=True))
+    if has_cases is not None:
+        statement = statement.where((case_count > 0) if has_cases else case_count.is_(None))
+    statement = statement.order_by(func.lower(name), client_id)
+    with Session(request.app.state.engine) as session:
+        rows = session.execute(statement.offset(offset).limit(limit + 1)).all()
+        return {"items": [client_summary(row) for row in rows[:limit]],
+                "next_offset": offset + limit if len(rows) > limit else None}
+
+
+@app.post("/workspace/clients", response_model=ClientSummary, status_code=201, max_body_size=MAX_JSON_BYTES)
+def create_workspace_client(payload: ClientCreate, request: Request, actor: Actor) -> dict:
+    require_ca(actor)
+    if payload.principal_id and Principal(payload.principal_id, "CLIENT") not in request.app.state.principals.values():
+        raise HTTPException(422, "Select a configured local client.")
+    client_id = payload.principal_id or WORKSPACE_CLIENT_PREFIX + new_id()
+    statement, identity, _, _ = directory_query(actor.id)
+    try:
+        with Session(request.app.state.engine) as session, session.begin():
+            session.add(WorkspaceClientRow(id=client_id, ca_id=actor.id, display_name=payload.display_name))
+            session.flush()
+            return client_summary(session.execute(statement.where(identity == client_id)).one())
+    except IntegrityError:
+        raise HTTPException(409, "This local client already has a directory entry.") from None
+
+
+@app.get("/workspace/clients/{client_id}", response_model=ClientSummary)
+def get_workspace_client(client_id: Identity, request: Request, actor: Actor) -> dict:
+    require_ca(actor)
+    statement, identity, _, _ = directory_query(actor.id)
+    with Session(request.app.state.engine) as session:
+        row = session.execute(statement.where(identity == client_id)).one_or_none()
+        if row is None:
+            raise HTTPException(404, "Client not found.")
+        return client_summary(row)
+
+
+@app.get("/workspace/cases", response_model=Page[WorkspaceCase])
+def list_workspace_cases(request: Request, actor: Actor, client_id: Identity | None = None,
+                         limit: Annotated[int, Query(ge=1, le=50)] = 25, offset: Offset = 0) -> dict:
+    require_ca(actor)
+    statement, _ = case_query(actor.id)
+    if client_id is not None:
+        statement = statement.where(CaseRow.client_id == client_id)
+    with Session(request.app.state.engine) as session:
+        rows = session.execute(statement.order_by(CaseRow.created_at.desc(), CaseRow.id)
+                               .offset(offset).limit(limit + 1)).all()
+        return {"items": [case_summary(session, case, name) for case, name in rows[:limit]],
+                "next_offset": offset + limit if len(rows) > limit else None}
+
+
+@app.get("/workspace/cases/{case_id}", response_model=CaseDetail)
+def get_workspace_case(case_id: UUID, request: Request, actor: Actor) -> dict:
+    require_ca(actor)
+    statement, _ = case_query(actor.id)
+    with Session(request.app.state.engine) as session:
+        row = session.execute(statement.where(CaseRow.id == str(case_id))).one_or_none()
+        if row is None:
+            raise HTTPException(404, "Case not found.")
+        return case_summary(session, *row, detail=True)
+
+
+@app.get("/workspace/activity", response_model=Page[ActivityItem])
+def workspace_activity(request: Request, actor: Actor,
+                       kind: Literal["AUDIT", "NOTIFICATIONS"] = "AUDIT", case_id: UUID | None = None,
+                       client_id: Identity | None = None,
+                       limit: Limit = 20, offset: Offset = 0) -> dict:
+    require_ca(actor)
+    model = AuditRow if kind == "AUDIT" else NotificationRow
+    occurred = AuditRow.created_at if kind == "AUDIT" else NotificationRow.updated_at
+    name = func.coalesce(WorkspaceClientRow.display_name, CaseRow.client_id)
+    statement = (select(model, name, occurred).join(CaseRow, CaseRow.id == model.case_id)
+                 .outerjoin(WorkspaceClientRow, (WorkspaceClientRow.id == CaseRow.client_id)
+                            & (WorkspaceClientRow.ca_id == CaseRow.ca_id)).where(CaseRow.ca_id == actor.id))
+    if kind == "AUDIT":
+        statement = statement.where(~AuditRow.event.startswith("NOTIFICATION_"))
+    else:
+        statement = statement.where(NotificationRow.recipient_id == actor.id, NotificationRow.recipient_role == "CA",
+                                    NotificationRow.status != "RESOLVED")
+    if client_id is not None:
+        statement = statement.where(CaseRow.client_id == client_id)
+    with Session(request.app.state.engine) as session:
+        if case_id is not None:
+            case_for(session, case_id, actor)
+            statement = statement.where(CaseRow.id == str(case_id))
+        rows = session.execute(statement.order_by(occurred.desc(), model.id.desc()).offset(offset).limit(limit + 1)).all()
+        return {"items": [{"id": str(row.id), "case_id": row.case_id, "client_name": display_name,
+                           "created_at": iso_time(timestamp),
+                           "event": row.event if kind == "AUDIT" else row.code,
+                           "message": None if kind == "AUDIT" else row.message,
+                           "acknowledged": None if kind == "AUDIT" else row.acknowledged_at is not None}
+                          for row, display_name, timestamp in rows[:limit]],
+                "next_offset": offset + limit if len(rows) > limit else None}
+
+
+@app.post("/cases", response_model=CaseView, status_code=201, max_body_size=MAX_JSON_BYTES)
 def create_case(payload: CaseCreate, request: Request, actor: Actor) -> dict:
     require_ca(actor)
     principals = request.app.state.principals.values()
-    if Principal(payload.client_id, "CLIENT") not in principals:
-        raise HTTPException(422, "Select a configured local client.")
     try:
         with Session(request.app.state.engine) as session, session.begin():
+            if (Principal(payload.client_id, "CLIENT") not in principals
+                    and session.get(WorkspaceClientRow, (actor.id, payload.client_id)) is None):
+                raise HTTPException(422, "Select a configured local client or a client in your workspace.")
             case = CaseRow(ca_id=actor.id, client_id=payload.client_id, assessment_year=payload.assessment_year,
                            target_form=payload.target_form, facts=payload.model_dump(
                                exclude={"client_id", "assessment_year", "target_form"}))
@@ -318,6 +461,16 @@ def get_case(case_id: UUID, request: Request, actor: Actor) -> dict:
 
 @app.patch("/cases/{case_id}/profile", max_body_size=MAX_JSON_BYTES)
 def update_profile(case_id: UUID, payload: ProfileUpdate, request: Request, actor: Actor) -> dict:
+    return write_profile(case_id, payload, request, actor)
+
+
+@app.patch("/workspace/cases/{case_id}/profile", response_model=CaseDetail, max_body_size=MAX_JSON_BYTES)
+def update_workspace_profile(case_id: UUID, payload: SafeProfileUpdate, request: Request, actor: Actor) -> dict:
+    return write_profile(case_id, payload, request, actor, workspace=True)
+
+
+def write_profile(case_id: UUID, payload: ProfileUpdate | SafeProfileUpdate, request: Request, actor: Principal,
+                  *, workspace: bool = False) -> dict:
     require_ca(actor)
     with Session(request.app.state.engine) as session, session.begin():
         case = case_for(session, case_id, actor, write=True)
@@ -330,6 +483,9 @@ def update_profile(case_id: UUID, payload: ProfileUpdate, request: Request, acto
         audit(session, case, actor.id, "PROFILE_UPDATED", previous=previous, changes=changes,
               profile_revision=case.profile_revision)
         evaluate(session, case, actor.id)
+        if workspace:
+            client = session.get(WorkspaceClientRow, (actor.id, case.client_id))
+            return case_summary(session, case, client.display_name if client else case.client_id, detail=True)
         return case_view(case)
 
 
@@ -444,7 +600,7 @@ async def upload_batch(case_id: UUID, request: Request, actor: Actor) -> dict:
     return result
 
 
-@app.get("/cases/{case_id}/documents")
+@app.get("/cases/{case_id}/documents", response_model=Page[DocumentSummary])
 def list_documents(case_id: UUID, request: Request, actor: Actor, limit: Limit = 50, offset: Offset = 0) -> dict:
     with Session(request.app.state.engine) as session:
         case = case_for(session, case_id, actor)
@@ -1296,7 +1452,7 @@ def search_knowledge(case_id: UUID, payload: KnowledgeSearch, request: Request, 
                 "strategy": payload.strategy}
 
 
-@app.post("/cases/{case_id}/assistant/query", max_body_size=MAX_JSON_BYTES)
+@app.post("/cases/{case_id}/assistant/query", response_model=AssistantReply, max_body_size=MAX_JSON_BYTES)
 def query_assistant(case_id: UUID, payload: AssistantQuery, request: Request, actor: Actor) -> dict:
     with Session(request.app.state.engine) as session:
         case = case_for(session, case_id, actor)

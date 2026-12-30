@@ -32,6 +32,6 @@ def migrate(engine: Engine, *, vector: bool = False) -> None:
             connection.execute(text("BEGIN IMMEDIATE"))
             Base.metadata.create_all(connection, tables=M1_TABLES)
         config.attributes["connection"] = connection
-        command.upgrade(config, "006_m6a_official_export")
+        command.upgrade(config, "007_m6a_official_export")
         if vector:
             command.upgrade(config, "002_m2_knowledge")

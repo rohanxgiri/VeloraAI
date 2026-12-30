@@ -4,8 +4,8 @@ from alembic import op
 
 from velora.official_models import OFFICIAL_TABLES
 
-revision = "006_m6a_official_export"
-down_revision = "005_m4c_append_only"
+revision = "007_m6a_official_export"
+down_revision = "006_m5a_workspace"
 
 TABLES = tuple(table.name for table in OFFICIAL_TABLES)
 TRIGGER = "velora_append_only"

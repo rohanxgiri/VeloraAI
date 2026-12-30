@@ -5,3 +5,49 @@
 __pycache__/
 *.py[cod]
 .env
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+.pnpm-store/
+
+# Python tooling and build output
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local secrets and environment files
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local databases, logs and temporary output
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.log
+*.tmp
+*.bak
+*.stackdump
+tmp/
+.tmp/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Synthetic sample reports in docs/m4_samples/ are intentionally tracked (no *.pdf rule here).

@@ -2,7 +2,7 @@
 
 M6A adds a deterministic generator for official AY 2026–27 ITR-1 and ITR-4 JSON. Separate release gates control export, and immutable export snapshots preserve the history. **Official export remains disabled in the shipped configuration.** Velora has no ITD-assigned software identity, and no official offline utility round trip has been demonstrated. No code files a return, uploads to the portal or verifies a return with the Income Tax Department.
 
-Work is on branch `m6a-official-export` in worktree `../VeloraAi-m6a`. The first commit records the uncommitted M4C working tree as a baseline. M6A changes are in the later commits. No frontend files were changed.
+The work was developed on branch `m6a-official-export`. Merging it regenerated the frontend API types, and no frontend screens were changed.
 
 ## Capability levels
 
@@ -98,7 +98,7 @@ Manual verification, on an isolated Windows workstation with synthetic data only
 
 - Only the assigned CA can evaluate, download candidates, create exports or download them. Only the assigned client can record a taxpayer confirmation, and only for a finalized draft. Other clients and other CAs receive 404.
 - Evaluation responses carry gate states, paths and hashes, never PANs, accounts, contact details or the registration reference. Audit entries record identifiers and hashes only. Clients never receive export contents.
-- `official_export_confirmations` and `official_exports` are append-only on SQLite and PostgreSQL (migration `006_m6a_official_export`).
+- `official_export_confirmations` and `official_exports` are append-only on SQLite and PostgreSQL (migration `007_m6a_official_export`).
 - Each export stores its exact bytes, SHA-256 and provenance. The provenance covers the draft and finalization event, computation and declaration versions, mapping, rounding and rule versions, schema hash, register digests, registry and registration hashes, confirmation ID, evidence attestation, creation date, city and acknowledged warnings.
 - Each download checks that the content hash is intact and that regeneration reproduces identical bytes. It checks that every gate still passes and that the registers and release configuration are unchanged. A superseded export is refused with HTTP 409, the refusal is audited, and its history remains.
 - Audited events: `OFFICIAL_CANDIDATE_DOWNLOADED`, `OFFICIAL_TAXPAYER_CONFIRMATION_RECORDED`, `OFFICIAL_EXPORT_CREATED`, `OFFICIAL_EXPORT_DOWNLOADED`, and `…_REFUSED` for each refused operation.

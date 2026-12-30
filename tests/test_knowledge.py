@@ -103,7 +103,7 @@ class MigrationTests(unittest.TestCase):
             self.assertTrue(expected.issubset(inspect(second).get_table_names(schema=target)))
             with second.connect() as connection:
                 self.assertEqual(connection.scalar(text("SELECT count(*) FROM cases")), 0)
-                self.assertEqual(connection.scalar(text("SELECT version_num FROM alembic_version")), "006_m6a_official_export")
+                self.assertEqual(connection.scalar(text("SELECT version_num FROM alembic_version")), "007_m6a_official_export")
             with first.connect() as connection:
                 self.assertEqual(connection.scalar(text("SELECT count(*) FROM cases")), 1)
         finally:

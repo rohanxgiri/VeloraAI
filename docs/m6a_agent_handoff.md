@@ -2,9 +2,8 @@
 
 From the M6A backend agent, 30 December 2026. The milestone report is [m6a.md](m6a.md).
 
-- **Branch:** `m6a-official-export` in worktree `../VeloraAi-m6a`. It is not merged into `main`.
-- **Baseline:** commit `70d0a83` snapshots the uncommitted M4C working tree of the primary checkout. `main` still points to `c27925d`, and the M4C files there are untracked. Merging this branch adds M4C and M6A together. Compare against `70d0a83` to see M6A alone.
-- **No frontend files changed.** No other worktree was modified.
+- **Branch:** `m6a-official-export`, merged into `main` after the M1 to M5 workspace and the independent QA branch. Commit `66dadea` holds the M6A changes. Its parent `70d0a83` is an earlier snapshot of the M4C files.
+- **Integration with M5A:** the M6A migration is `007_m6a_official_export`, and it follows `006_m5a_workspace`. The M6A backend made no frontend changes. The merge regenerated `frontend/src/api/schema.ts` from the combined API, and no screens use the official export routes yet.
 
 ## API changes
 
