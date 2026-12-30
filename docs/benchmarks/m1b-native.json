@@ -1,0 +1,1468 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "fixture_directory": "m1b-evaluation",
+  "provider": "pdfplumber native",
+  "startup_ms": 0.0,
+  "memory": {
+    "process_peak_rss_mib": 48.9,
+    "device_vram_baseline_mib": 1447,
+    "device_vram_peak_mib": 1447,
+    "gpu_metric": "device-wide nvidia-smi sample, includes other processes"
+  },
+  "summary": {
+    "documents": 37,
+    "classification_exact": 16,
+    "expected_fields": 235,
+    "exact_fields": 72,
+    "missing_fields": 163,
+    "incorrect_fields": 0,
+    "critical_numeric_fields": 92,
+    "critical_numeric_errors": 0,
+    "critical_numeric_missing": 72,
+    "pages": 44,
+    "pages_processed": 16,
+    "ocr_reference_chars": 5813,
+    "ocr_char_errors": 5813,
+    "table_cells_expected": 60,
+    "table_cells_exact": 12,
+    "median_ms_per_page": 0.69,
+    "p95_ms_per_page": 5.48,
+    "manual_approval_documents": 37,
+    "exception_review_documents": 29,
+    "failure_modes": {
+      "NO_NATIVE_TEXT": 28,
+      "UNKNOWN_CLASSIFICATION": 22,
+      "UNCONFIRMED_PERIOD": 22
+    }
+  },
+  "variants": {
+    "digital": {
+      "documents": 9,
+      "classification_exact": 9,
+      "expected_fields": 51,
+      "exact_fields": 51,
+      "missing_fields": 0,
+      "incorrect_fields": 0,
+      "critical_numeric_fields": 20,
+      "critical_numeric_errors": 0,
+      "critical_numeric_missing": 0,
+      "pages": 9,
+      "pages_processed": 9,
+      "ocr_reference_chars": 0,
+      "ocr_char_errors": 0,
+      "table_cells_expected": 12,
+      "table_cells_exact": 12,
+      "median_ms_per_page": 5.31,
+      "p95_ms_per_page": 13.67,
+      "manual_approval_documents": 9,
+      "exception_review_documents": 1,
+      "failure_modes": {
+        "UNKNOWN_CLASSIFICATION": 1,
+        "UNCONFIRMED_PERIOD": 1
+      }
+    },
+    "low-quality": {
+      "documents": 7,
+      "classification_exact": 0,
+      "expected_fields": 46,
+      "exact_fields": 0,
+      "missing_fields": 46,
+      "incorrect_fields": 0,
+      "critical_numeric_fields": 18,
+      "critical_numeric_errors": 0,
+      "critical_numeric_missing": 18,
+      "pages": 7,
+      "pages_processed": 0,
+      "ocr_reference_chars": 1567,
+      "ocr_char_errors": 1567,
+      "table_cells_expected": 12,
+      "table_cells_exact": 0,
+      "median_ms_per_page": 0.64,
+      "p95_ms_per_page": 0.7,
+      "manual_approval_documents": 7,
+      "exception_review_documents": 7,
+      "failure_modes": {
+        "NO_NATIVE_TEXT": 7,
+        "UNKNOWN_CLASSIFICATION": 7,
+        "UNCONFIRMED_PERIOD": 7
+      }
+    },
+    "mixed": {
+      "documents": 7,
+      "classification_exact": 7,
+      "expected_fields": 46,
+      "exact_fields": 21,
+      "missing_fields": 25,
+      "incorrect_fields": 0,
+      "critical_numeric_fields": 18,
+      "critical_numeric_errors": 0,
+      "critical_numeric_missing": 18,
+      "pages": 14,
+      "pages_processed": 7,
+      "ocr_reference_chars": 1112,
+      "ocr_char_errors": 1112,
+      "table_cells_expected": 12,
+      "table_cells_exact": 0,
+      "median_ms_per_page": 1.83,
+      "p95_ms_per_page": 4.22,
+      "manual_approval_documents": 7,
+      "exception_review_documents": 7,
+      "failure_modes": {
+        "NO_NATIVE_TEXT": 7
+      }
+    },
+    "rotated": {
+      "documents": 7,
+      "classification_exact": 0,
+      "expected_fields": 46,
+      "exact_fields": 0,
+      "missing_fields": 46,
+      "incorrect_fields": 0,
+      "critical_numeric_fields": 18,
+      "critical_numeric_errors": 0,
+      "critical_numeric_missing": 18,
+      "pages": 7,
+      "pages_processed": 0,
+      "ocr_reference_chars": 1567,
+      "ocr_char_errors": 1567,
+      "table_cells_expected": 12,
+      "table_cells_exact": 0,
+      "median_ms_per_page": 0.66,
+      "p95_ms_per_page": 0.89,
+      "manual_approval_documents": 7,
+      "exception_review_documents": 7,
+      "failure_modes": {
+        "NO_NATIVE_TEXT": 7,
+        "UNKNOWN_CLASSIFICATION": 7,
+        "UNCONFIRMED_PERIOD": 7
+      }
+    },
+    "scanned": {
+      "documents": 7,
+      "classification_exact": 0,
+      "expected_fields": 46,
+      "exact_fields": 0,
+      "missing_fields": 46,
+      "incorrect_fields": 0,
+      "critical_numeric_fields": 18,
+      "critical_numeric_errors": 0,
+      "critical_numeric_missing": 18,
+      "pages": 7,
+      "pages_processed": 0,
+      "ocr_reference_chars": 1567,
+      "ocr_char_errors": 1567,
+      "table_cells_expected": 12,
+      "table_cells_exact": 0,
+      "median_ms_per_page": 0.69,
+      "p95_ms_per_page": 0.91,
+      "manual_approval_documents": 7,
+      "exception_review_documents": 7,
+      "failure_modes": {
+        "NO_NATIVE_TEXT": 7,
+        "UNKNOWN_CLASSIFICATION": 7,
+        "UNCONFIRMED_PERIOD": 7
+      }
+    }
+  },
+  "records": [
+    {
+      "file": "form-16-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "FORM_16",
+      "kind": "FORM_16",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "employer_name": "exact",
+        "tan": "exact",
+        "gross_salary": "exact",
+        "standard_deduction": "exact",
+        "taxable_salary": "exact",
+        "other_deductions": "exact",
+        "tds": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 9.03,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 10.39,
+      "exception_review": false
+    },
+    {
+      "file": "form-16-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "FORM_16",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "employer_name": "missing",
+        "tan": "missing",
+        "gross_salary": "missing",
+        "standard_deduction": "missing",
+        "taxable_salary": "missing",
+        "other_deductions": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.92,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 290,
+          "ocr_char_errors": 290,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 2.07,
+      "exception_review": true
+    },
+    {
+      "file": "form-16-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "FORM_16",
+      "kind": "FORM_16",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "employer_name": "missing",
+        "tan": "missing",
+        "gross_salary": "missing",
+        "standard_deduction": "missing",
+        "taxable_salary": "missing",
+        "other_deductions": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.28,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.49,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 225,
+          "ocr_char_errors": 225,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 4.95,
+      "exception_review": true
+    },
+    {
+      "file": "form-16-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "FORM_16",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "employer_name": "missing",
+        "tan": "missing",
+        "gross_salary": "missing",
+        "standard_deduction": "missing",
+        "taxable_salary": "missing",
+        "other_deductions": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.97,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 290,
+          "ocr_char_errors": 290,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.96,
+      "exception_review": true
+    },
+    {
+      "file": "form-16-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "FORM_16",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "employer_name": "missing",
+        "tan": "missing",
+        "gross_salary": "missing",
+        "standard_deduction": "missing",
+        "taxable_salary": "missing",
+        "other_deductions": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.68,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 290,
+          "ocr_char_errors": 290,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.5,
+      "exception_review": true
+    },
+    {
+      "file": "form-16a-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "FORM_16A",
+      "kind": "FORM_16A",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "deductor_name": "exact",
+        "amount_paid": "exact",
+        "tds": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.1,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 6.05,
+      "exception_review": false
+    },
+    {
+      "file": "form-16a-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "FORM_16A",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "amount_paid": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.88,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.96,
+      "exception_review": true
+    },
+    {
+      "file": "form-16a-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "FORM_16A",
+      "kind": "FORM_16A",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "deductor_name": "missing",
+        "amount_paid": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.38,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.5,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 126,
+          "ocr_char_errors": 126,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.21,
+      "exception_review": true
+    },
+    {
+      "file": "form-16a-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "FORM_16A",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "amount_paid": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.69,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.56,
+      "exception_review": true
+    },
+    {
+      "file": "form-16a-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "FORM_16A",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "amount_paid": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.71,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.6,
+      "exception_review": true
+    },
+    {
+      "file": "form-26as-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "FORM_26AS",
+      "kind": "FORM_26AS",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "deductor_name": "exact",
+        "tax_credits": "exact",
+        "tds": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.02,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.84,
+      "exception_review": false
+    },
+    {
+      "file": "form-26as-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "FORM_26AS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "tax_credits": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.66,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.54,
+      "exception_review": true
+    },
+    {
+      "file": "form-26as-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "FORM_26AS",
+      "kind": "FORM_26AS",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "deductor_name": "missing",
+        "tax_credits": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.21,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.48,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 127,
+          "ocr_char_errors": 127,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.08,
+      "exception_review": true
+    },
+    {
+      "file": "form-26as-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "FORM_26AS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "tax_credits": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.62,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.47,
+      "exception_review": true
+    },
+    {
+      "file": "form-26as-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "FORM_26AS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "deductor_name": "missing",
+        "tax_credits": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.64,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.61,
+      "exception_review": true
+    },
+    {
+      "file": "ais-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "AIS",
+      "kind": "AIS",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "gross_salary": "exact",
+        "interest_income": "exact",
+        "tds": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.34,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 6.34,
+      "exception_review": false
+    },
+    {
+      "file": "ais-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "AIS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "gross_salary": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.71,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.77,
+      "exception_review": true
+    },
+    {
+      "file": "ais-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "AIS",
+      "kind": "AIS",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "gross_salary": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.33,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.51,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 126,
+          "ocr_char_errors": 126,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 7.6,
+      "exception_review": true
+    },
+    {
+      "file": "ais-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "AIS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "gross_salary": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.67,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.57,
+      "exception_review": true
+    },
+    {
+      "file": "ais-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "AIS",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "gross_salary": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.63,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 191,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.46,
+      "exception_review": true
+    },
+    {
+      "file": "interest-certificate-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "INTEREST_CERTIFICATE",
+      "kind": "INTEREST_CERTIFICATE",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "bank_name": "exact",
+        "interest_income": "exact",
+        "tds": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.5,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 6.36,
+      "exception_review": false
+    },
+    {
+      "file": "interest-certificate-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "INTEREST_CERTIFICATE",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.68,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.58,
+      "exception_review": true
+    },
+    {
+      "file": "interest-certificate-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "INTEREST_CERTIFICATE",
+      "kind": "INTEREST_CERTIFICATE",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "bank_name": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.51,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.48,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 127,
+          "ocr_char_errors": 127,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.18,
+      "exception_review": true
+    },
+    {
+      "file": "interest-certificate-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "INTEREST_CERTIFICATE",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.65,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.53,
+      "exception_review": true
+    },
+    {
+      "file": "interest-certificate-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "INTEREST_CERTIFICATE",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "interest_income": "missing",
+        "tds": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.65,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 192,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.51,
+      "exception_review": true
+    },
+    {
+      "file": "bank-statement-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "BANK_STATEMENT",
+      "kind": "BANK_STATEMENT",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "bank_name": "exact",
+        "account_reference": "exact",
+        "opening_balance": "exact",
+        "closing_balance": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 16.76,
+          "issue": null,
+          "table_cells_exact": 12,
+          "table_cells_expected": 12
+        }
+      ],
+      "duration_ms": 17.7,
+      "exception_review": false
+    },
+    {
+      "file": "bank-statement-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "BANK_STATEMENT",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "account_reference": "missing",
+        "opening_balance": "missing",
+        "closing_balance": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.66,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 324,
+          "ocr_char_errors": 324,
+          "table_cells_exact": 0,
+          "table_cells_expected": 12
+        }
+      ],
+      "duration_ms": 1.57,
+      "exception_review": true
+    },
+    {
+      "file": "bank-statement-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "BANK_STATEMENT",
+      "kind": "BANK_STATEMENT",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "bank_name": "missing",
+        "account_reference": "missing",
+        "opening_balance": "missing",
+        "closing_balance": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.15,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.46,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 259,
+          "ocr_char_errors": 259,
+          "table_cells_exact": 0,
+          "table_cells_expected": 12
+        }
+      ],
+      "duration_ms": 4.75,
+      "exception_review": true
+    },
+    {
+      "file": "bank-statement-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "BANK_STATEMENT",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "account_reference": "missing",
+        "opening_balance": "missing",
+        "closing_balance": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.66,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 324,
+          "ocr_char_errors": 324,
+          "table_cells_exact": 0,
+          "table_cells_expected": 12
+        }
+      ],
+      "duration_ms": 1.54,
+      "exception_review": true
+    },
+    {
+      "file": "bank-statement-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "BANK_STATEMENT",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "bank_name": "missing",
+        "account_reference": "missing",
+        "opening_balance": "missing",
+        "closing_balance": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.59,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 324,
+          "ocr_char_errors": 324,
+          "table_cells_exact": 0,
+          "table_cells_expected": 12
+        }
+      ],
+      "duration_ms": 1.4,
+      "exception_review": true
+    },
+    {
+      "file": "turnover-summary-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "TURNOVER_SUMMARY",
+      "kind": "TURNOVER_SUMMARY",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "turnover": "exact",
+        "professional_receipts": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 5.31,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 6.28,
+      "exception_review": false
+    },
+    {
+      "file": "turnover-summary-scanned.pdf",
+      "variant": "scanned",
+      "expected_kind": "TURNOVER_SUMMARY",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "turnover": "missing",
+        "professional_receipts": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.69,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 187,
+          "ocr_char_errors": 187,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.63,
+      "exception_review": true
+    },
+    {
+      "file": "turnover-summary-mixed.pdf",
+      "variant": "mixed",
+      "expected_kind": "TURNOVER_SUMMARY",
+      "kind": "TURNOVER_SUMMARY",
+      "classification_correct": true,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT"
+      ],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "turnover": "missing",
+        "professional_receipts": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 3.63,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.51,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 122,
+          "ocr_char_errors": 122,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.37,
+      "exception_review": true
+    },
+    {
+      "file": "turnover-summary-rotated.pdf",
+      "variant": "rotated",
+      "expected_kind": "TURNOVER_SUMMARY",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "turnover": "missing",
+        "professional_receipts": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.63,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 187,
+          "ocr_char_errors": 187,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.57,
+      "exception_review": true
+    },
+    {
+      "file": "turnover-summary-low-quality.pdf",
+      "variant": "low-quality",
+      "expected_kind": "TURNOVER_SUMMARY",
+      "kind": "UNKNOWN",
+      "classification_correct": false,
+      "processing_status": "OCR_REQUIRED",
+      "issues": [
+        "NO_NATIVE_TEXT",
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {
+        "assessment_year": "missing",
+        "financial_year": "missing",
+        "pan": "missing",
+        "turnover": "missing",
+        "professional_receipts": "missing"
+      },
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": false,
+          "duration_ms": 0.58,
+          "issue": "NO_NATIVE_TEXT",
+          "ocr_reference_chars": 187,
+          "ocr_char_errors": 187,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 1.36,
+      "exception_review": true
+    },
+    {
+      "file": "prior-itr-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "PRIOR_ITR",
+      "kind": "PRIOR_ITR",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [],
+      "fields": {
+        "assessment_year": "exact",
+        "financial_year": "exact",
+        "pan": "exact",
+        "total_income": "exact",
+        "tax_credits": "exact"
+      },
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 4.36,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 5.13,
+      "exception_review": false
+    },
+    {
+      "file": "unknown-digital.pdf",
+      "variant": "digital",
+      "expected_kind": "UNKNOWN",
+      "kind": "UNKNOWN",
+      "classification_correct": true,
+      "processing_status": "NATIVE_EXTRACTED",
+      "issues": [
+        "UNKNOWN_CLASSIFICATION",
+        "UNCONFIRMED_PERIOD"
+      ],
+      "fields": {},
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": 2.04,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "duration_ms": 2.86,
+      "exception_review": true
+    }
+  ]
+}

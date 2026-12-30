@@ -1,0 +1,32 @@
+{
+  "provider": "PaddleOCR-VL-1.5 transformers/5.27.1 torch/2.16.0+cpu CPU",
+  "startup_ms": 10579.11,
+  "memory": {
+    "process_peak_rss_mib": 4245.7,
+    "device_vram_baseline_mib": 1491,
+    "device_vram_peak_mib": 1491,
+    "gpu_metric": "device-wide nvidia-smi sample, includes other processes"
+  },
+  "records": [
+    {
+      "file": "interest-certificate-scanned.pdf",
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 127,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "wall_ms": 115490.05
+    }
+  ],
+  "generation_limits": {
+    "max_new_tokens": 80,
+    "max_seconds": 75
+  }
+}

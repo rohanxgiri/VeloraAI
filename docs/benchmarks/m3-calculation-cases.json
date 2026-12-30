@@ -1,0 +1,59 @@
+[
+  {
+    "id": "itr1-new-rebate-ceiling", "regime": "NEW", "salary": "1275000",
+    "expected": {"total_taxable_income":"1200000.00","tax_before_rebate":"60000.00","rebate_87a":"60000.00","tax_payable":"0.00"},
+    "rules": ["FINANCE2025","S16IA","S87A"],
+    "workings": "1,275,000 minus 75,000 gives 1,200,000. Slab tax is 20,000 plus 40,000, offset by the full 60,000 rebate."
+  },
+  {
+    "id": "itr1-new-marginal-relief", "regime": "NEW", "salary": "1285000", "credits": {"tds":"10400"},
+    "expected": {"total_taxable_income":"1210000.00","tax_before_rebate":"61500.00","rebate_marginal_relief_87a":"51500.00","health_and_education_cess":"400.00","tax_payable":"0.00"},
+    "rules": ["FINANCE2025","S87A","CREDIT"],
+    "workings": "The published INR 1,210,000 example has tax 61,500, relief 51,500 and tax after relief 10,000. Cess is 400 and verified TDS covers the full 10,400."
+  },
+  {
+    "id": "itr1-old-savings-and-80c", "regime": "OLD", "salary": "740000", "bank_interest": "15000",
+    "deductions":[{"section":"80C","eligible_amount":"160000","sources":[]},{"section":"80TTA","eligible_amount":"15000","sources":[]}],
+    "credits":{"tds":"20000"},
+    "expected":{"gross_total_income":"705000.00","deductions_total":"160000.00","total_taxable_income":"545000.00","tax_before_rebate":"21500.00","tax_payable":"2360.00"},
+    "rules":["CHAPTER_VIA","OLD_SLABS_CESS","CREDIT"],
+    "workings":"Salary after 50,000 plus interest is 705,000. Limit 80C to 150,000 and 80TTA to 10,000. Tax is 12,500 plus 9,000, cess 860, less 20,000 withholding."
+  },
+  {
+    "id":"itr1-old-senior-refund-rounding","regime":"OLD","age":"80_PLUS","salary":"650000","bank_interest":"28000",
+    "deductions":[{"section":"80TTB","eligible_amount":"28000","sources":[]}],"credits":{"tds":"21001.25"},
+    "expected":{"total_taxable_income":"600000.00","tax_before_rebate":"20000.00","refund":"200.00"},
+    "rules":["CHAPTER_VIA","OLD_SLABS_CESS","S288AB"],
+    "workings":"650,000 less 50,000 plus 28,000 less 28,000 gives 600,000. Age 80+ exempts the first 500,000, leaving 100,000 taxed at 20 percent. Subtract tax and 800 cess from TDS, then round the 201.25 refund."
+  },
+  {
+    "id":"itr1-late-interest-and-fee","regime":"NEW","salary":"1675000","filing_date":"2026-09-01","credits":{"tds":"84800"},
+    "expected":{"tax_before_credits_and_interest":"124800.00","interest_234a":"800.00","interest_234b":"2400.00","interest_234c":"2020.00","fee_234f":"5000.00","tax_payable":"50220.00"},
+    "rules":["S208_211","R119A","S234ABC","S234F"],
+    "workings":"After 84,800 withholding, the 40,000 balance incurs two months of 234A and six months of 234B. 234C totals 180 + 540 + 900 + 400. Add 5,000 for the required late return."
+  },
+  {
+    "id":"itr4-44ad-verified-cash-and-electronic","regime":"NEW","filing_due_date":"2026-08-31",
+    "scheme":"44AD","receipt_base":"20000000",
+    "presumptive":{"business_kind":"ELIGIBLE_BUSINESS","history_44ad_reviewed":true,"claims_44ad_excluded_deduction":false,"declared_profit":"1250000","receipt_buckets":[{"mode":"CASH","amount":"800000","received_on":"2026-02-10"},{"mode":"ECS","amount":"19200000","received_on":"2026-02-10"}]},
+    "expected":{"minimum_presumptive_income":"1216000.00","total_taxable_income":"1250000.00","interest_234b":"2080.00","interest_234c":"520.00","tax_payable":"54600.00"},
+    "rules":["S44AD","S87A","S234ABC"],
+    "workings":"19,200,000 times 6 percent plus 800,000 times 8 percent is 1,216,000. Higher declared income is 1,250,000. Relief limits tax to 50,000 before cess. Four months of 234B and one March instalment of 234C add 2,600."
+  },
+  {
+    "id":"itr4-44ada-five-percent-raised-threshold","regime":"NEW","filing_due_date":"2026-08-31",
+    "scheme":"44ADA","receipt_base":"7500000","credits":{"tds":"734000"},
+    "presumptive":{"business_kind":"SPECIFIED_PROFESSION","profession":"ACCOUNTANCY","declared_profit":"3750000","receipt_buckets":[{"mode":"NON_ACCOUNT_PAYEE_CHEQUE_DRAFT","amount":"375000","received_on":"2026-02-10"},{"mode":"ECS","amount":"7125000","received_on":"2026-02-10"}]},
+    "expected":{"minimum_presumptive_income":"3750000.00","total_taxable_income":"3750000.00","tax_before_credits_and_interest":"733200.00","refund":"800.00"},
+    "rules":["S44ADA","FINANCE2025","CREDIT"],
+    "workings":"Deemed cash is exactly 5 percent, so the 7,500,000 ceiling applies. Half the receipts are 3,750,000. Tax is 300,000 plus 405,000, and cess is 28,200. Credit exceeds assessed tax by 800."
+  },
+  {
+    "id":"itr1-interim-payment-remains-partial","regime":"NEW","salary":"1675000",
+    "credits":{"self_assessment_tax":"20000"},
+    "payments":{"self_assessment_tax":[{"payment_date":"2026-06-10","amount":"20000"}]},
+    "expected":{"interest_234b":null,"tax_payable":null,"refund":null},
+    "rules":["S234ABC"],
+    "workings":"An interim self assessment payment requires staged 234B interest and allocation review. The partial calculation must not produce a payable or refund."
+  }
+]
