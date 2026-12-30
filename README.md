@@ -1,6 +1,6 @@
 # Velora AI
 
-Velora AI is a financial and compliance workspace for Chartered Accountants. M2 adds deterministic reconciliation and an optional local knowledge assistant to the synthetic ITR-1 and ITR-4 evidence workflow for AY 2026–27. Use a local development database and synthetic documents only.
+Velora AI is a financial and compliance workspace for Chartered Accountants. The AY 2026–27 prototype covers synthetic evidence intake, financial reconciliation, statutory eligibility, limited ITR-1 and ITR-4 computations, and internal return preparation. Local knowledge search and the Ollama assistant are optional. Use a local development database and synthetic documents only.
 
 ## Install
 
@@ -22,6 +22,16 @@ $env:VELORA_OCR_PROVIDER = 'rapidocr'
 ```
 
 With uv, use `uv pip install --python .venv/Scripts/python.exe -r requirements-ocr.txt`. Select the OCR provider in the same shell that starts Uvicorn. The health endpoint reports the selected local engine and versions.
+
+## Install agent workflow skills
+
+From the project root, install the JSMastery workflow skills for Codex and Claude Code.
+
+```powershell
+npx skills@latest add jsmastery-pro/skills --agent claude-code codex --skill '*' --yes
+```
+
+The installer writes the skills to `.agents/skills`, links them from `.claude/skills`, and records their source in `skills-lock.json`. Restart Claude Code if it was open during installation.
 
 ## Configure and start
 
@@ -211,3 +221,67 @@ The API tests default to temporary SQLite files. To run the same suite against l
 The inference test runs against real RapidOCR weights when the OCR requirements are installed. A separate test uses a deliberately failing provider to exercise background failure, retry limits, and notification deduplication.
 
 See the [M2A reconciliation report](docs/m2a.md) and [M2B knowledge and evaluation report](docs/m2b.md) for reproducible tests and measurements. The [M1B benchmark report](docs/m1b.md), [M1A baseline](docs/m1a.md), and [research notes](docs/research.md) record the earlier milestones. The starter CLI demo and arithmetic preview run independently of the API.
+
+## Evaluate eligibility and compute tax
+
+The API enables the statutory workflow when the assigned CA evaluates eligibility or saves declarations. Tax computation works with either database and has no model dependency. Use the case target form and review each field needed for reconciliation. The form reasons distinguish statutory ineligibility, insufficient information, and legally possible cases that need referral.
+
+| Method and path under `/cases/{id}` | Purpose |
+| --- | --- |
+| `GET /tax/eligibility` and `POST /tax/eligibility` | Read both candidate form assessments. The assigned CA can activate statutory review and refresh the checklist. |
+| `GET /tax/readiness` | Read evidence, reconciliation, eligibility and computation readiness. Clients receive a summary. |
+| `PUT /tax/declarations` and `GET /tax/declarations` | The CA records a complete replacement declaration using `expected_version` and reads the previous versions. |
+| `GET /tax/regimes` | Compare available computation previews as the CA. The election requires an explicit declaration. |
+| `POST /tax/computations` | Store a preview using the elected regime, current financial profile, and statutory declarations. |
+| `GET /tax/computations` and `GET /tax/computations/{computation_id}` | The CA reads versions and their breakdowns, statutory citations, and source evidence. |
+| `POST /tax/computations/{computation_id}/review` | The CA submits `decision` and `reason`. Only a current complete preview can be approved. |
+
+Follow the [ITR-1 walkthrough](docs/m3a.md) or [ITR-4 presumptive example](docs/m3b.md). See the [source register and rule notes](docs/tax_rules.md) and [calculation validation](docs/tax_validation.md) for the supported scope and reproducible benchmark. A current CA-approved computation is the input to internal return preparation.
+
+## Prepare and review an internal return
+
+Use the [M4A preparation walkthrough](docs/m4a.md) to record return declarations, generate a draft and inspect field-level provenance. Use the [M4B review and export walkthrough](docs/m4b.md) to request corrections, approve, finalize, and download a report. The API exposes versioned lifecycle and validation responses for frontend integration.
+
+For official field checks, download the two public v1.1 AY 2026–27 JSON schemas and save them as `ITR-1.json` and `ITR-4.json`. Point `VELORA_ITR_SCHEMA_DIR` to that directory before starting the API or running tests. The original files and fingerprints are listed in the [return source register](docs/return-sources-ay2026-27.json).
+
+```powershell
+$env:VELORA_ITR_SCHEMA_DIR = '.velora-dev/m3/official'
+& $python -m unittest discover -s tests -p test_return.py -v
+```
+
+Without the schema files the deterministic internal validation still runs and reports the missing artifact. Internal JSON, text summaries, and PDF reports are available through scoped case endpoints. Official ITR JSON export remains blocked pending complete utility verification. [Field mappings and validation](docs/return_field_mapping.md)
+
+## Run independent QA
+
+The M4C checks include a separate reference calculator, assessment-year fixtures and official schema diagnostics. With the official schema folder configured, run the independent checks alongside the full regression suite.
+
+```powershell
+& $python -m unittest discover -s tests -p 'test_m4qa_*.py' -v
+& $python -m unittest discover -s tests -v
+& $python -m velora.benchmark_tax --official-schema-dir $env:VELORA_ITR_SCHEMA_DIR
+```
+
+The current report marks superseded final versions and the assigned CA can obtain the recorded as-finalized view when a release attestation exists. Return evidence and review state remain versioned. [M4C verification and frontend handoff](docs/m4c.md)
+
+## Run the CA workspace
+
+Start the local synthetic API using the [database and principal setup](#configure-and-start). The browser uses the CA token from that setup. PostgreSQL is preferred. SQLite is supported for local development and the browser regression suite.
+
+In a second terminal with Node.js 22.12 or newer from the 22 line, or Node.js 24 or newer, and pnpm 11, run from the project root.
+
+```powershell
+Set-Location frontend
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [the local workspace](http://127.0.0.1:5173). The Vite proxy forwards `/api` to `http://127.0.0.1:8000`. For a different backend port, set `VELORA_FRONTEND_API_ORIGIN` to its numeric loopback HTTP origin before starting Vite. On a fresh database, use **New client**, open the client and select **New case**. For a populated synthetic walkthrough, see the verification instructions.
+
+```powershell
+pnpm api:check
+pnpm build
+pnpm exec playwright install chromium
+pnpm test
+```
+
+`pnpm test` starts a disposable local API, seeds synthetic clients through HTTP and shuts down both test servers. You can use an installed Chromium or Chrome binary by setting `VELORA_TEST_BROWSER` to its absolute path. Run `pnpm api:generate` after changing the API contract. [M5A setup and design system](docs/m5a.md) · [Frontend roadmap](docs/frontend_roadmap.md)

@@ -1,0 +1,93 @@
+{
+  "assessment_year": "2026-27",
+  "reviewed_on": "2026-12-30",
+  "authority": "Income Tax Department, Government of India",
+  "edition": "ay2026-27-reviewed-2026-12-30-v1",
+  "sources": [
+    {
+      "key": "downloads",
+      "kind": "OFFICIAL_DOWNLOAD_INDEX",
+      "url": "https://www.incometax.gov.in/iec/foportal/downloads",
+      "sha256": "56c04681a3139e191713f9069fb806609118edd5d581b160f1cc1e5bdc5da50e",
+      "sections": [
+        {"key": "ay-downloads", "heading": "Assessment year downloads and offline utility", "text": "The department downloads index lets taxpayers select AY 2026–27 and find the return utilities, JSON schemas and validation documents. The common offline utility covers ITR-1, ITR-2, ITR-3 and ITR-4. Check the release version and assessment year before using a schema or utility."}
+      ]
+    },
+    {
+      "key": "itr1_faq",
+      "kind": "OFFICIAL_FAQ",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ",
+      "sha256": "96124bec4ecc6f3bb8e98151818356c81b56220910d3636f79ed40b1ba5eb53b",
+      "sections": [
+        {"key": "itr1-attachments", "heading": "ITR-1 supporting documents and annexures", "text": "ITR-1 is annexure-less. Taxpayers do not attach documents such as investment proofs or TDS certificates to the return. Retain relevant supporting records so they can be produced if the tax authority requests them."}
+      ]
+    },
+    {
+      "key": "itr4_faq",
+      "kind": "OFFICIAL_FAQ",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs",
+      "sha256": "9c355f4f925dff5092398fe0c10733b78e3554d4815365e798e3fafc55dd0633",
+      "sections": [
+        {"key": "itr4-presumptive", "heading": "ITR-4 and the presumptive schemes", "text": "ITR-4 is the Sugam form for eligible resident individuals, HUFs and firms other than LLPs with qualifying presumptive business or professional income. The FAQ discusses sections 44AD, 44ADA and 44AE. Each scheme has separate restrictions, so eligibility must be checked for the taxpayer and assessment year."},
+        {"key": "itr4-regime", "heading": "Form 10-IEA for business income and regime changes", "text": "The ITR-4 FAQ says the new regime is the default. For business income, opting for the old regime requires Form 10-IEA within the applicable return due date under section 139(1). The return asks for the relevant acknowledgement details. The current-year instructions also cover re-entry to the new regime."}
+      ]
+    },
+    {
+      "key": "ais_faq",
+      "kind": "OFFICIAL_FAQ",
+      "url": "https://www.incometax.gov.in/iec/foportal/ais-faq",
+      "sha256": "6c7a826726a8c51d4570cbb4ce9be2e5b1c227d6576e08e609b5ec791c97ed96",
+      "sections": [
+        {"key": "ais-feedback", "heading": "AIS reported values, modified values and taxpayer feedback", "text": "The Annual Information Statement identifies values reported by sources and can show a modified value after feedback or source confirmation. A taxpayer can submit feedback about an item and receive an acknowledgement. Keep the original report and the later feedback available for review."},
+        {"key": "ais-completeness", "heading": "AIS coverage and missing items", "text": "AIS reports information currently available to the department from its sources. Taxpayers should still check their own records and report applicable information, including items they do not see in AIS. An absent AIS item does not establish that the income or credit was zero."}
+      ]
+    },
+    {
+      "key": "itr1_manual",
+      "kind": "OFFICIAL_USER_MANUAL",
+      "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/itr/itr-UM",
+      "sha256": "36cdbed1d9fd273bdac8225d1c2700f601368de5acc8456502e29aefe7a2836d",
+      "sections": [
+        {"key": "itr1-manual-review", "heading": "ITR-1 review of prefilled return information", "text": "The ITR-1 online instructions describe checking prefilled personal information, gross total income, deductions and tax paid. Review the income and credit information against supporting records and confirm the relevant sections before reaching the return preview and verification steps."}
+      ]
+    },
+    {
+      "key": "itr4_manual",
+      "kind": "OFFICIAL_USER_MANUAL",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-4/itr-4-UM",
+      "sha256": "86bda9416d7e04b63e3dfd13dcda3b800d79549cb24971cced4a47c2af93d898",
+      "sections": [
+        {"key": "itr4-manual-review", "heading": "ITR-4 gross income and presumptive particulars", "text": "The ITR-4 online instructions call for reviewing prefilled gross total income and the applicable details for business or profession and other income sources. Check the relevant presumptive schedule and confirm the information before previewing the return."}
+      ]
+    },
+    {
+      "key": "tax_credit_faq",
+      "kind": "OFFICIAL_FAQ",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/e-filing-manage-tax-credit-mismatch-faq",
+      "sha256": "ff6333a3e6fbb975f5e90237d12e25df3a06decd9bf0168f0790da473811a029",
+      "sections": [
+        {"key": "tax-credit-mismatch", "heading": "Form 26AS and tax credit mismatches", "text": "The department's tax credit mismatch guidance compares return entries with the Annual Tax Credit Statement, Form 26AS. A mismatch may involve TDS or TCS reported by a deductor or a payment challan for advance or self-assessment tax. Review the source entries and seek a correction through the applicable channel when needed."}
+      ]
+    },
+    {
+      "key": "itr1_validation",
+      "kind": "OFFICIAL_VALIDATION_DOCUMENT",
+      "publication_date": "2026-05-15",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf",
+      "sha256": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a",
+      "sections": [
+        {"key": "itr1-validation-rules", "heading": "CBDT validation requirements for AY 2026–27 ITR-1", "page": 4, "text": "The CBDT ITR-1 validation document describes return data checks and classes of validation defects for AY 2026–27. Apply the specific published schema and validation version when building or checking a return payload. A preparation checklist alone does not satisfy these rules."}
+      ]
+    },
+    {
+      "key": "itr4_validation",
+      "kind": "OFFICIAL_VALIDATION_DOCUMENT",
+      "publication_date": "2026-05-15",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202026-27.pdf",
+      "sha256": "769a8f71aa22c4f9a9e052006e8423a78c4cb130d33088fcdfdeaca9aae126f4",
+      "sections": [
+        {"key": "itr4-validation-rules", "heading": "CBDT validation requirements for AY 2026–27 ITR-4", "page": 5, "text": "The CBDT ITR-4 validation document describes the data quality and defect checks that the e-filing process applies for AY 2026–27. Use the applicable schema and validation release for the return and its presumptive schedules."}
+      ]
+    }
+  ]
+}

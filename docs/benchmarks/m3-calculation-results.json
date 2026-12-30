@@ -1,0 +1,183 @@
+{
+  "assessment_year": "2026-27",
+  "rules_version": "ay2026-27-m3-v2",
+  "repeats_per_fixture": 50,
+  "passed": 8,
+  "fixtures": [
+    {
+      "id": "itr1-new-rebate-ceiling",
+      "passed": true,
+      "expected": {
+        "total_taxable_income": "1200000.00",
+        "tax_before_rebate": "60000.00",
+        "rebate_87a": "60000.00",
+        "tax_payable": "0.00"
+      },
+      "actual": {
+        "total_taxable_income": "1200000.00",
+        "tax_before_rebate": "60000.00",
+        "rebate_87a": "60000.00",
+        "tax_payable": "0.00"
+      },
+      "blockers": [],
+      "median_microseconds": 37.55
+    },
+    {
+      "id": "itr1-new-marginal-relief",
+      "passed": true,
+      "expected": {
+        "total_taxable_income": "1210000.00",
+        "tax_before_rebate": "61500.00",
+        "rebate_marginal_relief_87a": "51500.00",
+        "health_and_education_cess": "400.00",
+        "tax_payable": "0.00"
+      },
+      "actual": {
+        "total_taxable_income": "1210000.00",
+        "tax_before_rebate": "61500.00",
+        "rebate_marginal_relief_87a": "51500.00",
+        "health_and_education_cess": "400.00",
+        "tax_payable": "0.00"
+      },
+      "blockers": [],
+      "median_microseconds": 38.85
+    },
+    {
+      "id": "itr1-old-savings-and-80c",
+      "passed": true,
+      "expected": {
+        "gross_total_income": "705000.00",
+        "deductions_total": "160000.00",
+        "total_taxable_income": "545000.00",
+        "tax_before_rebate": "21500.00",
+        "tax_payable": "2360.00"
+      },
+      "actual": {
+        "gross_total_income": "705000.00",
+        "deductions_total": "160000.00",
+        "total_taxable_income": "545000.00",
+        "tax_before_rebate": "21500.00",
+        "tax_payable": "2360.00"
+      },
+      "blockers": [],
+      "median_microseconds": 41.8
+    },
+    {
+      "id": "itr1-old-senior-refund-rounding",
+      "passed": true,
+      "expected": {
+        "total_taxable_income": "600000.00",
+        "tax_before_rebate": "20000.00",
+        "refund": "200.00"
+      },
+      "actual": {
+        "total_taxable_income": "600000.00",
+        "tax_before_rebate": "20000.00",
+        "refund": "200.00"
+      },
+      "blockers": [],
+      "median_microseconds": 37.0
+    },
+    {
+      "id": "itr1-late-interest-and-fee",
+      "passed": true,
+      "expected": {
+        "tax_before_credits_and_interest": "124800.00",
+        "interest_234a": "800.00",
+        "interest_234b": "2400.00",
+        "interest_234c": "2020.00",
+        "fee_234f": "5000.00",
+        "tax_payable": "50220.00"
+      },
+      "actual": {
+        "tax_before_credits_and_interest": "124800.00",
+        "interest_234a": "800.00",
+        "interest_234b": "2400.00",
+        "interest_234c": "2020.00",
+        "fee_234f": "5000.00",
+        "tax_payable": "50220.00"
+      },
+      "blockers": [],
+      "median_microseconds": 60.8
+    },
+    {
+      "id": "itr4-44ad-verified-cash-and-electronic",
+      "passed": true,
+      "expected": {
+        "minimum_presumptive_income": "1216000.00",
+        "total_taxable_income": "1250000.00",
+        "interest_234b": "2080.00",
+        "interest_234c": "520.00",
+        "tax_payable": "54600.00"
+      },
+      "actual": {
+        "minimum_presumptive_income": "1216000.00",
+        "total_taxable_income": "1250000.00",
+        "interest_234b": "2080.00",
+        "interest_234c": "520.00",
+        "tax_payable": "54600.00"
+      },
+      "blockers": [],
+      "median_microseconds": 61.5
+    },
+    {
+      "id": "itr4-44ada-five-percent-raised-threshold",
+      "passed": true,
+      "expected": {
+        "minimum_presumptive_income": "3750000.00",
+        "total_taxable_income": "3750000.00",
+        "tax_before_credits_and_interest": "733200.00",
+        "refund": "800.00"
+      },
+      "actual": {
+        "minimum_presumptive_income": "3750000.00",
+        "total_taxable_income": "3750000.00",
+        "tax_before_credits_and_interest": "733200.00",
+        "refund": "800.00"
+      },
+      "blockers": [],
+      "median_microseconds": 56.2
+    },
+    {
+      "id": "itr1-interim-payment-remains-partial",
+      "passed": true,
+      "expected": {
+        "interest_234b": null,
+        "tax_payable": null,
+        "refund": null
+      },
+      "actual": {
+        "interest_234b": null,
+        "tax_payable": null,
+        "refund": null
+      },
+      "blockers": [
+        "234B_INTERIM_PAYMENTS_OR_DATES"
+      ],
+      "median_microseconds": 55.0
+    }
+  ],
+  "official_schema_contract": {
+    "ITR-1": {
+      "sha256": "6a0ef9f64065431879dcc724869d8455a640bcf11279d1818eb19f11448ce763",
+      "matched_field_names": [
+        "BalTaxPayable",
+        "NetTaxLiability",
+        "TotalIncome",
+        "TotalTaxPayable"
+      ]
+    },
+    "ITR-4": {
+      "sha256": "5e9af50083ad92faa684a02ae51693189b43df16b92c1da5a184026fc5cdc2ac",
+      "matched_field_names": [
+        "BalTaxPayable",
+        "GrsReceipt",
+        "GrsTotalTrnOver",
+        "NetTaxLiability",
+        "TotPersumptiveInc44AD",
+        "TotalIncome",
+        "TotalTaxPayable"
+      ]
+    }
+  }
+}

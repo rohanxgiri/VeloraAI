@@ -1,0 +1,47 @@
+{
+  "assessment_year": "2026-27",
+  "d1_excel_formula_replay": {
+    "fixture": "ROUND-PARITY-D1",
+    "scope": "EXTRACTED_FORMULAS_WITH_SYNTHETIC_INPUTS",
+    "statutory_liability": "74895.60",
+    "statutory_unrounded_balance": "4.60",
+    "statutory_balance": "0.00",
+    "utility_cess": 2881.0,
+    "utility_liability": 74896.0,
+    "utility_payable": 10.0,
+    "utility_refund": 0.0
+  },
+  "live_postgres_ollama_cases": [
+    {
+      "fixture": "ITR-1",
+      "finalized": true,
+      "checked_schema_fields": 63,
+      "verified_evidence_references": 2,
+      "official_export_status": 409,
+      "cross_client_report_status": 404,
+      "archive_matches": true
+    },
+    {
+      "fixture": "44AD",
+      "finalized": true,
+      "checked_schema_fields": 70,
+      "verified_evidence_references": 2,
+      "official_export_status": 409,
+      "cross_client_report_status": 404,
+      "archive_matches": true
+    },
+    {
+      "fixture": "44ADA",
+      "finalized": true,
+      "checked_schema_fields": 68,
+      "verified_evidence_references": 2,
+      "official_export_status": 409,
+      "cross_client_report_status": 404,
+      "archive_matches": true
+    }
+  ],
+  "tax_benchmark": {
+    "rules_version": "ay2026-27-m3-v3",
+    "passed": 8
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+.uv-python/
+.velora-dev/
+__pycache__/
+*.py[cod]
+.env
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+.pnpm-store/

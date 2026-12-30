@@ -1,0 +1,68 @@
+[
+  {
+    "fixture": "ITR-1",
+    "assessment_year": "2026-27",
+    "form": "ITR-1",
+    "mapping_version": "ay2026-27-return-v1",
+    "finalized": true,
+    "schema": {
+      "source_id": "ITR1_SCHEMA",
+      "version": "1.1",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/ITR-1_2026_Main_V1.1.json",
+      "sha256": "6a0ef9f64065431879dcc724869d8455a640bcf11279d1818eb19f11448ce763",
+      "status": "VERIFIED_ARTIFACT",
+      "checked_fields": 63,
+      "failures": [],
+      "scope": "POPULATED_FIELDS_ONLY",
+      "full_return_validated": false
+    },
+    "taxable_income": "1200000.00",
+    "gross_tax_liability": "0.00",
+    "net_payable": "0.00",
+    "pdf_sha256": "402ecf8fba81e19c2792ae0ee19aae63adc6607fe434c460260ccac1bc33e65f"
+  },
+  {
+    "fixture": "44AD",
+    "assessment_year": "2026-27",
+    "form": "ITR-4",
+    "mapping_version": "ay2026-27-return-v1",
+    "finalized": true,
+    "schema": {
+      "source_id": "ITR4_SCHEMA",
+      "version": "1.1",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/ITR-4_2026_Main_V1.1.json",
+      "sha256": "5e9af50083ad92faa684a02ae51693189b43df16b92c1da5a184026fc5cdc2ac",
+      "status": "VERIFIED_ARTIFACT",
+      "checked_fields": 70,
+      "failures": [],
+      "scope": "POPULATED_FIELDS_ONLY",
+      "full_return_validated": false
+    },
+    "taxable_income": "1250000.00",
+    "gross_tax_liability": "52000.00",
+    "net_payable": "54600.00",
+    "pdf_sha256": "04327ed852597adf8a4422be771dc968bf17834f29d57e2d8a003e6d5fcf1fa5"
+  },
+  {
+    "fixture": "44ADA",
+    "assessment_year": "2026-27",
+    "form": "ITR-4",
+    "mapping_version": "ay2026-27-return-v1",
+    "finalized": true,
+    "schema": {
+      "source_id": "ITR4_SCHEMA",
+      "version": "1.1",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/ITR-4_2026_Main_V1.1.json",
+      "sha256": "5e9af50083ad92faa684a02ae51693189b43df16b92c1da5a184026fc5cdc2ac",
+      "status": "VERIFIED_ARTIFACT",
+      "checked_fields": 68,
+      "failures": [],
+      "scope": "POPULATED_FIELDS_ONLY",
+      "full_return_validated": false
+    },
+    "taxable_income": "3750000.00",
+    "gross_tax_liability": "733200.00",
+    "net_payable": "769860.00",
+    "pdf_sha256": "08af77d9efdef3ce1e4b7602f4fb4ddd9de9071e8c430a5e8aed45ce658d8c28"
+  }
+]
