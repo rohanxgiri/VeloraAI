@@ -1,0 +1,12 @@
+{
+  "official_questions": [
+    {"id": "attachments", "question": "Do I attach my TDS certificates when submitting the ITR-1 return?", "relevant": "itr1-attachments", "expected": "do not attach"},
+    {"id": "presumptive", "question": "Which presumptive schemes does Sugam ITR-4 cover?", "relevant": "itr4-presumptive", "expected": "44AD, 44ADA and 44AE"},
+    {"id": "regime", "question": "When is Form 10-IEA needed for business income under the old regime?", "relevant": "itr4-regime", "expected": "Form 10-IEA"},
+    {"id": "ais-feedback", "question": "What is the difference between an AIS reported value and a modified value after feedback?", "relevant": "ais-feedback", "expected": "modified value"},
+    {"id": "tax-credit", "question": "Where should I compare a TDS or challan mismatch with Form 26AS?", "relevant": "tax-credit-mismatch", "expected": "Form 26AS"}
+  ],
+  "unknown_official_questions": [
+    {"id": "unrelated", "question": "What is the rooftop Wi-Fi password for the fictional Velora office?"}
+  ]
+}

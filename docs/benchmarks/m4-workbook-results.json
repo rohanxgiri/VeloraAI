@@ -1,0 +1,129 @@
+{
+  "assessment_year": "2026-27",
+  "utility_version": "Excel 1.2",
+  "scope": "FORMULA_COMPONENTS_ONLY",
+  "checked": 15,
+  "passed": 15,
+  "comparisons": [
+    {
+      "scenario": "ITR-1",
+      "sheet": "Income Details",
+      "cell": "AO54",
+      "expected": 1275000.0,
+      "actual": 1275000.0,
+      "passed": true
+    },
+    {
+      "scenario": "ITR-1",
+      "sheet": "Income Details",
+      "cell": "AO73",
+      "expected": 75000.0,
+      "actual": 75000.0,
+      "passed": true
+    },
+    {
+      "scenario": "ITR-1",
+      "sheet": "Income Details",
+      "cell": "AO164",
+      "expected": 1200000.0,
+      "actual": 1200000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "BP",
+      "cell": "I19",
+      "expected": 20000000.0,
+      "actual": 20000000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "Income Details",
+      "cell": "AO223",
+      "expected": 1250000.0,
+      "actual": 1250000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "Income Details",
+      "cell": "AO226",
+      "expected": 67500.0,
+      "actual": 67500.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "Income Details",
+      "cell": "AO227",
+      "expected": 17500.0,
+      "actual": 17500.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "Income Details",
+      "cell": "AO230",
+      "expected": 2000.0,
+      "actual": 2000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44AD",
+      "sheet": "Income Details",
+      "cell": "AO231",
+      "expected": 52000.0,
+      "actual": 52000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "BP",
+      "cell": "I37",
+      "expected": 7500000.0,
+      "actual": 7500000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "Income Details",
+      "cell": "AO223",
+      "expected": 3750000.0,
+      "actual": 3750000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "Income Details",
+      "cell": "AO226",
+      "expected": 705000.0,
+      "actual": 705000.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "Income Details",
+      "cell": "AO227",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "Income Details",
+      "cell": "AO230",
+      "expected": 28200.0,
+      "actual": 28200.0,
+      "passed": true
+    },
+    {
+      "scenario": "44ADA",
+      "sheet": "Income Details",
+      "cell": "AO231",
+      "expected": 733200.0,
+      "actual": 733200.0,
+      "passed": true
+    }
+  ]
+}

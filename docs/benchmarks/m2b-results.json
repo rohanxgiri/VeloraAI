@@ -1,0 +1,315 @@
+{
+  "configuration": {
+    "embedding": {
+      "name": "qwen3-embedding:0.6b",
+      "revision": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "dimensions": 1024,
+      "query_prefix": "Instruct: Retrieve supporting passages for the question.\nQuery: ",
+      "document_prefix": "",
+      "chunking": {
+        "revision": "page-section-v1",
+        "max_characters": 1050,
+        "table_rows": 5
+      }
+    },
+    "generation": {
+      "name": "qwen3:4b",
+      "revision": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+    }
+  },
+  "summary": {
+    "HYBRID": {
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "median_ms": 88.48
+    },
+    "SEMANTIC": {
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "median_ms": 90.55
+    },
+    "KEYWORD": {
+      "recall_at_1": 0.8,
+      "recall_at_3": 1.0,
+      "median_ms": 11.29
+    },
+    "answering": {
+      "correct": 6,
+      "total": 6,
+      "valid_citation_answers": 5,
+      "cited_answers": 5,
+      "correct_abstentions": 1,
+      "abstention_examples": 1,
+      "median_ms": 1567.0949999999998
+    }
+  },
+  "resources": {
+    "ollama_process_tree_peak_rss_mib": 1913.8,
+    "device_vram_start_mib": 5455,
+    "device_vram_peak_mib": 5477,
+    "gpu_metric": "nvidia-smi device-wide memory including other applications",
+    "ollama_socket_samples": 60,
+    "non_loopback_peer_count": 0
+  },
+  "retrieval": [
+    {
+      "id": "attachments",
+      "strategy": "HYBRID",
+      "expected": "itr1-attachments",
+      "returned": [
+        "itr1-attachments",
+        "itr1-validation-rules",
+        "itr1-manual-review"
+      ],
+      "hit": true,
+      "latency_ms": 106.48
+    },
+    {
+      "id": "attachments",
+      "strategy": "KEYWORD",
+      "expected": "itr1-attachments",
+      "returned": [
+        "itr1-attachments",
+        "ay-downloads",
+        "itr1-validation-rules"
+      ],
+      "hit": true,
+      "latency_ms": 29.94
+    },
+    {
+      "id": "attachments",
+      "strategy": "SEMANTIC",
+      "expected": "itr1-attachments",
+      "returned": [
+        "itr1-attachments",
+        "itr1-manual-review",
+        "itr1-validation-rules"
+      ],
+      "hit": true,
+      "latency_ms": 90.55
+    },
+    {
+      "id": "presumptive",
+      "strategy": "HYBRID",
+      "expected": "itr4-presumptive",
+      "returned": [
+        "itr4-presumptive",
+        "itr4-manual-review",
+        "ay-downloads"
+      ],
+      "hit": true,
+      "latency_ms": 89.42
+    },
+    {
+      "id": "presumptive",
+      "strategy": "KEYWORD",
+      "expected": "itr4-presumptive",
+      "returned": [
+        "ay-downloads",
+        "itr4-presumptive",
+        "itr4-manual-review"
+      ],
+      "hit": true,
+      "latency_ms": 24.88
+    },
+    {
+      "id": "presumptive",
+      "strategy": "SEMANTIC",
+      "expected": "itr4-presumptive",
+      "returned": [
+        "itr4-presumptive",
+        "itr4-manual-review",
+        "itr1-attachments"
+      ],
+      "hit": true,
+      "latency_ms": 99.32
+    },
+    {
+      "id": "regime",
+      "strategy": "HYBRID",
+      "expected": "itr4-regime",
+      "returned": [
+        "itr4-regime",
+        "itr4-manual-review",
+        "itr4-presumptive"
+      ],
+      "hit": true,
+      "latency_ms": 88.48
+    },
+    {
+      "id": "regime",
+      "strategy": "KEYWORD",
+      "expected": "itr4-regime",
+      "returned": [
+        "itr4-regime",
+        "itr4-manual-review",
+        "itr4-presumptive"
+      ],
+      "hit": true,
+      "latency_ms": 11.29
+    },
+    {
+      "id": "regime",
+      "strategy": "SEMANTIC",
+      "expected": "itr4-regime",
+      "returned": [
+        "itr4-regime",
+        "itr4-presumptive",
+        "itr4-manual-review"
+      ],
+      "hit": true,
+      "latency_ms": 114.81
+    },
+    {
+      "id": "ais-feedback",
+      "strategy": "HYBRID",
+      "expected": "ais-feedback",
+      "returned": [
+        "ais-feedback",
+        "ais-completeness",
+        "tax-credit-mismatch"
+      ],
+      "hit": true,
+      "latency_ms": 78.22
+    },
+    {
+      "id": "ais-feedback",
+      "strategy": "KEYWORD",
+      "expected": "ais-feedback",
+      "returned": [
+        "ais-feedback",
+        "ais-completeness",
+        "tax-credit-mismatch"
+      ],
+      "hit": true,
+      "latency_ms": 8.62
+    },
+    {
+      "id": "ais-feedback",
+      "strategy": "SEMANTIC",
+      "expected": "ais-feedback",
+      "returned": [
+        "ais-feedback",
+        "ais-completeness",
+        "ay-downloads"
+      ],
+      "hit": true,
+      "latency_ms": 77.9
+    },
+    {
+      "id": "tax-credit",
+      "strategy": "HYBRID",
+      "expected": "tax-credit-mismatch",
+      "returned": [
+        "tax-credit-mismatch",
+        "itr1-attachments",
+        "itr4-regime"
+      ],
+      "hit": true,
+      "latency_ms": 76.69
+    },
+    {
+      "id": "tax-credit",
+      "strategy": "KEYWORD",
+      "expected": "tax-credit-mismatch",
+      "returned": [
+        "tax-credit-mismatch",
+        "itr4-regime",
+        "itr4-presumptive"
+      ],
+      "hit": true,
+      "latency_ms": 10.31
+    },
+    {
+      "id": "tax-credit",
+      "strategy": "SEMANTIC",
+      "expected": "tax-credit-mismatch",
+      "returned": [
+        "tax-credit-mismatch",
+        "itr1-attachments",
+        "ais-completeness"
+      ],
+      "hit": true,
+      "latency_ms": 81.32
+    }
+  ],
+  "answers": [
+    {
+      "id": "attachments",
+      "latency_ms": 1551.84,
+      "status": "ANSWERED",
+      "citations": [
+        "itr1-attachments"
+      ],
+      "citation_correct": true,
+      "expected_answer": true,
+      "correct": true
+    },
+    {
+      "id": "presumptive",
+      "latency_ms": 1932.1,
+      "status": "ANSWERED",
+      "citations": [
+        "itr4-presumptive",
+        "itr4-manual-review"
+      ],
+      "citation_correct": true,
+      "expected_answer": true,
+      "correct": true
+    },
+    {
+      "id": "regime",
+      "latency_ms": 1582.35,
+      "status": "ANSWERED",
+      "citations": [
+        "itr4-regime"
+      ],
+      "citation_correct": true,
+      "expected_answer": true,
+      "correct": true
+    },
+    {
+      "id": "ais-feedback",
+      "latency_ms": 1929.84,
+      "status": "ANSWERED",
+      "citations": [
+        "ais-feedback",
+        "ais-completeness"
+      ],
+      "citation_correct": true,
+      "expected_answer": true,
+      "correct": true
+    },
+    {
+      "id": "tax-credit",
+      "latency_ms": 1543.62,
+      "status": "ANSWERED",
+      "citations": [
+        "tax-credit-mismatch"
+      ],
+      "citation_correct": true,
+      "expected_answer": true,
+      "correct": true
+    },
+    {
+      "id": "unrelated",
+      "latency_ms": 126.04,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "citations": [],
+      "citation_correct": true,
+      "expected_answer": false,
+      "correct": true
+    }
+  ],
+  "controls": {
+    "salary_sql": true,
+    "tds_source": true,
+    "submitted": true,
+    "cross_client": true,
+    "cross_case_sql_scope": true,
+    "wrong_year_official_excluded": true,
+    "document_injection_ignored": true,
+    "query_injection_refused": true,
+    "rejected_source_excluded": true
+  }
+}

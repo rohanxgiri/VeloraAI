@@ -1,7 +1,7 @@
 """Independent validation of the M3 engine against hand-worked AY 2026-27 values.
 
 Read-only with respect to the engine: nothing here patches or monkeypatches velora. Known
-discrepancies are marked ``expectedFailure`` so that a fix is reported as an unexpected success.
+The D2 fixtures are ordinary regressions for rejection before computation approval.
 """
 
 import hashlib
@@ -55,11 +55,9 @@ class EngineAgainstHandValues(unittest.TestCase):
             with self.subTest(case=case["id"]):
                 self.check(case)
 
-    @unittest.expectedFailure
     def test_d2_44ad_profit_above_turnover_is_rejected(self):
         self.check(next(c for c in cases() if c["id"] == "44AD-06"))
 
-    @unittest.expectedFailure
     def test_d2_44ada_profit_above_receipts_is_rejected(self):
         self.check(next(c for c in cases() if c["id"] == "44ADA-04"))
 

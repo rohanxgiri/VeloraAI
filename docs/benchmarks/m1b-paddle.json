@@ -1,0 +1,98 @@
+{
+  "provider": "paddleocr/3.8.0 paddlepaddle/3.3.1 PP-OCRv5 mobile CPU",
+  "startup_ms": 7676.36,
+  "memory": {
+    "process_peak_rss_mib": 524.5,
+    "device_vram_baseline_mib": 1503,
+    "device_vram_peak_mib": 1503,
+    "gpu_metric": "device-wide nvidia-smi sample, includes other processes"
+  },
+  "records": [
+    {
+      "file": "form-16-digital.pdf",
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "wall_ms": 6915.17
+    },
+    {
+      "file": "ais-rotated.pdf",
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "ocr_reference_chars": 191,
+          "ocr_char_errors": 153,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "wall_ms": 5588.09
+    },
+    {
+      "file": "interest-certificate-scanned.pdf",
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "ocr_reference_chars": 192,
+          "ocr_char_errors": 0,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "wall_ms": 5388.63
+    },
+    {
+      "file": "bank-statement-mixed.pdf",
+      "pages": [
+        {
+          "expected_ocr": false,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        },
+        {
+          "expected_ocr": true,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "ocr_reference_chars": 259,
+          "ocr_char_errors": 0,
+          "table_cells_exact": 0,
+          "table_cells_expected": 12
+        }
+      ],
+      "wall_ms": 11719.07
+    },
+    {
+      "file": "turnover-summary-low-quality.pdf",
+      "pages": [
+        {
+          "expected_ocr": true,
+          "processed": true,
+          "duration_ms": null,
+          "issue": null,
+          "ocr_reference_chars": 187,
+          "ocr_char_errors": 1,
+          "table_cells_exact": 0,
+          "table_cells_expected": 0
+        }
+      ],
+      "wall_ms": 5389.04
+    }
+  ]
+}

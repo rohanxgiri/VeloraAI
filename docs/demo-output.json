@@ -1,0 +1,148 @@
+{
+  "case_id": "DEMO-001",
+  "assessment_year": "2026-27",
+  "target_form": "ITR-1",
+  "checklist": [
+    {
+      "key": "tax_information",
+      "label": "AIS or CA-approved equivalent tax information",
+      "status": "MISSING",
+      "candidate_document_ids": []
+    },
+    {
+      "key": "salary",
+      "label": "Form 16 or CA-approved salary summary",
+      "status": "NEEDS_REVIEW",
+      "candidate_document_ids": [
+        "e61ced323b48724deb0cc1bc207be9e2d2c69d7efb0a8f6a8ffb22003b06ecab"
+      ]
+    },
+    {
+      "key": "interest",
+      "label": "Interest certificate or CA-approved interest summary",
+      "status": "MISSING",
+      "candidate_document_ids": []
+    },
+    {
+      "key": "tax_credits",
+      "label": "Form 26AS or CA-approved tax credit summary",
+      "status": "MISSING",
+      "candidate_document_ids": []
+    }
+  ],
+  "documents": [
+    {
+      "id": "ec3b213de26385700f758619911739d2321a6a71fcd1c8543c3a959abc56cb01",
+      "kind": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "assessment_year": null,
+      "reason": "Ambiguous or unsupported document type; CA classification required."
+    },
+    {
+      "id": "e61ced323b48724deb0cc1bc207be9e2d2c69d7efb0a8f6a8ffb22003b06ecab",
+      "kind": "FORM_16",
+      "status": "NEEDS_REVIEW",
+      "assessment_year": "2026-27",
+      "reason": "Native-text classification only; CA must verify type, period and fields."
+    }
+  ],
+  "notifications": [
+    {
+      "id": "9e216cd76bb899669bb5",
+      "code": "CA_REVIEW_REQUIRED",
+      "key": "ec3b213de26385700f758619911739d2321a6a71fcd1c8543c3a959abc56cb01",
+      "recipients": [
+        "CA"
+      ],
+      "message": "Ambiguous or unsupported document type; CA classification required."
+    },
+    {
+      "id": "b3b1b2f4bbccec2fac16",
+      "code": "CA_REVIEW_REQUIRED",
+      "key": "e61ced323b48724deb0cc1bc207be9e2d2c69d7efb0a8f6a8ffb22003b06ecab",
+      "recipients": [
+        "CA"
+      ],
+      "message": "Native-text classification only; CA must verify type, period and fields."
+    },
+    {
+      "id": "c5ee09ca55571ed9ce50",
+      "code": "MISSING_EVIDENCE",
+      "key": "tax_information",
+      "recipients": [
+        "CLIENT",
+        "CA"
+      ],
+      "message": "Please supply AIS or CA-approved equivalent tax information or discuss an acceptable alternative with the CA."
+    },
+    {
+      "id": "59dfdb564adb9ec03555",
+      "code": "EVIDENCE_REVIEW_REQUIRED",
+      "key": "salary",
+      "recipients": [
+        "CA"
+      ],
+      "message": "Verify: Form 16 or CA-approved salary summary."
+    },
+    {
+      "id": "670e78699b05ff1212e9",
+      "code": "MISSING_EVIDENCE",
+      "key": "interest",
+      "recipients": [
+        "CLIENT",
+        "CA"
+      ],
+      "message": "Please supply Interest certificate or CA-approved interest summary or discuss an acceptable alternative with the CA."
+    },
+    {
+      "id": "76149c6278d3fdd8294f",
+      "code": "MISSING_EVIDENCE",
+      "key": "tax_credits",
+      "recipients": [
+        "CLIENT",
+        "CA"
+      ],
+      "message": "Please supply Form 26AS or CA-approved tax credit summary or discuss an acceptable alternative with the CA."
+    }
+  ],
+  "readiness": "BLOCKED",
+  "finalization_allowed": false,
+  "disclaimer": "Prototype office evidence policy, not statutory upload requirements. No live notifications sent; CA approval and full tax validation still required.",
+  "separate_tax_preview_demo": {
+    "assessment_year": "2026-27",
+    "regime": "NEW",
+    "taxable_income_rounded_rupees": 1210000,
+    "slab_breakdown": [
+      {
+        "lower": 0,
+        "upper": 400000,
+        "rate": "0",
+        "amount": "0"
+      },
+      {
+        "lower": 400000,
+        "upper": 800000,
+        "rate": "5.00",
+        "amount": "20000.00"
+      },
+      {
+        "lower": 800000,
+        "upper": 1200000,
+        "rate": "10.00",
+        "amount": "40000.00"
+      },
+      {
+        "lower": 1200000,
+        "upper": 1600000,
+        "rate": "15.00",
+        "amount": "1500.00"
+      }
+    ],
+    "tax_before_relief": "61500.00",
+    "rebate_87a": "0",
+    "rebate_marginal_relief": "51500.00",
+    "cess": "400.0000",
+    "tax_before_credits_and_interest_rupees": 10400,
+    "status": "ILLUSTRATIVE_PREVIEW_ONLY"
+  }
+}

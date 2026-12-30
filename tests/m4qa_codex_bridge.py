@@ -92,8 +92,6 @@ def build(case: dict, *, details_changes: dict | None = None, business_changes: 
 
     with mock.patch.dict(os.environ, {"VELORA_ITR_SCHEMA_DIR": str(SCHEMA_DIR)}), \
             mock.patch.object(return_mapping, "check_projection", side_effect=capture):
-        from velora.return_schema import load_schema
-        load_schema.cache_clear()
         record = return_mapping.compose_draft(computation=computation, versions=versions, declaration=declaration,
                                               expected_pan=details["pan"], groups=groups, stale_sources=[])
     return record, captured

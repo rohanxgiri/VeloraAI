@@ -1,0 +1,2444 @@
+[
+  {
+    "repo": "AgamiAI/Indian-Income-Tax-Returns",
+    "revision": "5a24f1ef753fa6ae29b28afd7919ebddc5fd4c23",
+    "license": "apache-2.0",
+    "paired_by_directory": {
+      "India_Income_Tax_Return_Digital": 100,
+      "India_Income_Tax_Return_Scanned": 100
+    },
+    "unpaired": [],
+    "samples": [
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00001.pdf",
+        "json": "train/India_Income_Tax_Return_Digital/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 46736,
+            "sha256": "0e7915fe3474c87348698760d4c0cce7da39c363d7dce7916b8bd6885d39482a"
+          },
+          ".json": {
+            "bytes": 739,
+            "sha256": "1a5b4e2f027bda2f111164f223d62c6e2d9c9df18b8395d57837e5ddaae07c38"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 1963,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 1689,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [
+          "ITR-1",
+          "ITR-4",
+          "ITR-5",
+          "ITR-6"
+        ],
+        "annotated_form": "ITR-6",
+        "visible_number_probes": {
+          "financials.income": true,
+          "financials.tax": true,
+          "financials.cess": true,
+          "financials.total_payable": true
+        }
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00025.pdf",
+        "json": "train/India_Income_Tax_Return_Digital/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 47183,
+            "sha256": "eeb9c024c7308eaa57fae5d443449f94ce4b5a320b58657c8b999c5b3d379ca7"
+          },
+          ".json": {
+            "bytes": 728,
+            "sha256": "545ba94e9558833821d3ee534a11fb2a22952673b71fadbd7bf8b60d59cf1130"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 1964,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 1743,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [
+          "ITR-1",
+          "ITR-4",
+          "ITR-5",
+          "ITR-6"
+        ],
+        "annotated_form": "ITR-6",
+        "visible_number_probes": {
+          "financials.income": true,
+          "financials.tax": true,
+          "financials.cess": true,
+          "financials.total_payable": true
+        }
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00050.pdf",
+        "json": "train/India_Income_Tax_Return_Digital/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 46768,
+            "sha256": "d6d7b1eb66c3babc4a11811fce1b5826ccd4a01a57018b4c1cf334d005f8c358"
+          },
+          ".json": {
+            "bytes": 719,
+            "sha256": "a22b5907e42b387d692eef84c97d30e80fb6bcd54bdb162acd468e04a67d6c21"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 1959,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 1671,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [
+          "ITR-1",
+          "ITR-4",
+          "ITR-5",
+          "ITR-6"
+        ],
+        "annotated_form": "ITR-5",
+        "visible_number_probes": {
+          "financials.income": true,
+          "financials.tax": true,
+          "financials.cess": true,
+          "financials.total_payable": true
+        }
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00075.pdf",
+        "json": "train/India_Income_Tax_Return_Digital/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 46736,
+            "sha256": "adc1e4620bcfeada525f1160e38d9fab4778f9dddbb223082eae478c23a73203"
+          },
+          ".json": {
+            "bytes": 725,
+            "sha256": "2bd9f817a7161125792f272ca854401eebbc0bdeec3280348bbdb8c474f3b69c"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 1959,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 1679,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [
+          "ITR-1",
+          "ITR-4",
+          "ITR-5",
+          "ITR-6"
+        ],
+        "annotated_form": "ITR-5",
+        "visible_number_probes": {
+          "financials.income": true,
+          "financials.tax": true,
+          "financials.cess": true,
+          "financials.total_payable": true
+        }
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00100.pdf",
+        "json": "train/India_Income_Tax_Return_Digital/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 47064,
+            "sha256": "d286e69c3ed87e04c9893d94eb95f2ed539c1630a0e0b40ecc6cdf8c4e0d052d"
+          },
+          ".json": {
+            "bytes": 707,
+            "sha256": "2215c4abfaea35604fc728598102ec3185483d949beeb0e47ba8964fb66287bd"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 1944,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 1695,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [
+          "ITR-1",
+          "ITR-4",
+          "ITR-5",
+          "ITR-6"
+        ],
+        "annotated_form": "ITR-4",
+        "visible_number_probes": {
+          "financials.income": true,
+          "financials.tax": true,
+          "financials.cess": true,
+          "financials.total_payable": true
+        }
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00001.pdf",
+        "json": "train/India_Income_Tax_Return_Scanned/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 1630943,
+            "sha256": "5c5c54039281c32a2fc84896bb6dc0bc5668c5cf6ba73739847332a38ab719a7"
+          },
+          ".json": {
+            "bytes": 739,
+            "sha256": "1a5b4e2f027bda2f111164f223d62c6e2d9c9df18b8395d57837e5ddaae07c38"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "annotated_form": "ITR-6",
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00025.pdf",
+        "json": "train/India_Income_Tax_Return_Scanned/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 1866050,
+            "sha256": "9231af6133334099fb20ff371ed4adaf0d8240f144e7847c5b70cdceb0a63940"
+          },
+          ".json": {
+            "bytes": 728,
+            "sha256": "545ba94e9558833821d3ee534a11fb2a22952673b71fadbd7bf8b60d59cf1130"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "annotated_form": "ITR-6",
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00050.pdf",
+        "json": "train/India_Income_Tax_Return_Scanned/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 1470571,
+            "sha256": "1a33227161f391073dc17c6ea7da4e2bb3ed889102c8dabc5f0355cab9fed082"
+          },
+          ".json": {
+            "bytes": 719,
+            "sha256": "a22b5907e42b387d692eef84c97d30e80fb6bcd54bdb162acd468e04a67d6c21"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "annotated_form": "ITR-5",
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00075.pdf",
+        "json": "train/India_Income_Tax_Return_Scanned/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 2011521,
+            "sha256": "10e377e6e7fa06ebec64ce8843a5eaec272e26fabee7b7cd62d871de82e3205c"
+          },
+          ".json": {
+            "bytes": 725,
+            "sha256": "2bd9f817a7161125792f272ca854401eebbc0bdeec3280348bbdb8c474f3b69c"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "annotated_form": "ITR-5",
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00100.pdf",
+        "json": "train/India_Income_Tax_Return_Scanned/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 2068520,
+            "sha256": "4c41111ea4cfcc021747e95931fc029514d65b78a25522abd7f329d764af7e58"
+          },
+          ".json": {
+            "bytes": 707,
+            "sha256": "2215c4abfaea35604fc728598102ec3185483d949beeb0e47ba8964fb66287bd"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "aadhaar",
+          "acknowledgement_number",
+          "address",
+          "area",
+          "assessment_year",
+          "city",
+          "country_code",
+          "entity",
+          "filing_date",
+          "filing_time",
+          "financials.cess",
+          "financials.income",
+          "financials.interest",
+          "financials.loss",
+          "financials.tax",
+          "financials.total_payable",
+          "form",
+          "late_filing",
+          "name",
+          "pan",
+          "pincode",
+          "signatory",
+          "state",
+          "state_code"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "annotated_form": "ITR-4",
+        "visible_number_probes": {}
+      }
+    ],
+    "total_sample_bytes": 9289328,
+    "same_id_digital_scan_comparison": [
+      {
+        "scanned": "train/India_Income_Tax_Return_Scanned/00001.json",
+        "digital": "train/India_Income_Tax_Return_Digital/00001.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Income_Tax_Return_Scanned/00025.json",
+        "digital": "train/India_Income_Tax_Return_Digital/00025.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Income_Tax_Return_Scanned/00050.json",
+        "digital": "train/India_Income_Tax_Return_Digital/00050.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Income_Tax_Return_Scanned/00075.json",
+        "digital": "train/India_Income_Tax_Return_Digital/00075.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Income_Tax_Return_Scanned/00100.json",
+        "digital": "train/India_Income_Tax_Return_Digital/00100.json",
+        "annotation_bytes_match": true
+      }
+    ],
+    "local_probes": [
+      {
+        "pdf": "train/India_Income_Tax_Return_Digital/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "PRIOR_ITR",
+        "status": "NATIVE_EXTRACTED",
+        "issues": [],
+        "duration_ms": 194.04,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": [
+          "assessment_year",
+          "document_reference"
+        ]
+      },
+      {
+        "pdf": "train/India_Income_Tax_Return_Scanned/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "PRIOR_ITR",
+        "status": "OCR_EXTRACTED",
+        "issues": [],
+        "duration_ms": 9008.16,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": [
+          "assessment_year",
+          "document_reference",
+          "pan"
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "AgamiAI/Indian-Bank-Statements",
+    "revision": "e921370fcd61cdeeb25a55fa34e476dfabf18be8",
+    "license": "apache-2.0",
+    "paired_by_directory": {
+      "India_Bank_Statement_Digital_Type1": 100,
+      "India_Bank_Statement_Digital_Type2": 100,
+      "India_Bank_Statement_Scanned_Type1": 100,
+      "India_Bank_Statement_Scanned_Type2": 100
+    },
+    "unpaired": [],
+    "samples": [
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00001.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type1/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 149533,
+            "sha256": "21ebade76538ab5f7a99c90470c24fda0571867aecac5030858de310f20cdc81"
+          },
+          ".json": {
+            "bytes": 52412,
+            "sha256": "9855f814e9e2c8bd1821b022598b804e455b3e701b99de6112c04c2872633fa2"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2416,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4149,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4323,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4392,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4338,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 2850,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": true,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00025.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type1/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 146297,
+            "sha256": "015c89721b5ad610a91f6634ae5b30e14577a7e423415a191585dd7bcb48b4ab"
+          },
+          ".json": {
+            "bytes": 50609,
+            "sha256": "5024c3cf32f5a063016d6ba8478687202cef3342feb1aa88759412bf19fa7239"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2519,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4270,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4350,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4460,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4387,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 2098,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": true,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00050.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type1/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 149970,
+            "sha256": "9234b2c0f6fb6f49c16f7710a746addf9e4383a6bfee3f8c676a664e6482585f"
+          },
+          ".json": {
+            "bytes": 52631,
+            "sha256": "002ac4fd1b42aa2095be60bb2cee39564e79d1f973d2fa640dfe0eba779548d0"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2561,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4467,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4408,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4321,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4432,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 2796,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": true,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00075.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type1/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 154137,
+            "sha256": "74a33b45118626db8b1f2934011bd0e0f0eb67a5bf52fccccdf717805a0f76f1"
+          },
+          ".json": {
+            "bytes": 54568,
+            "sha256": "63d6b8e93ab74ae7ee4836ac556f3ee7977480d45e834486b452d7bf9fc0ca7d"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2490,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4191,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4367,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4045,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4134,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 3823,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": true,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00100.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type1/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 149697,
+            "sha256": "4f18ae4d6ee1ad3697b1d812083c65a5ac0b630fa4d6f3bd08f9f23c681e5eea"
+          },
+          ".json": {
+            "bytes": 52489,
+            "sha256": "f65eed07b38a9f4dbab1cb8841c0bec1d9635af0770f227005f923f567c0c24a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2400,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4118,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4354,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4213,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4383,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 2889,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": true,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00001.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type2/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 139851,
+            "sha256": "299952226bf640e2846bb72503fa1bc59a7cae1d2e4c39b1ea7912fad76795dd"
+          },
+          ".json": {
+            "bytes": 66502,
+            "sha256": "b9cf476ccc27e9c13a801cdcb8d1f40c47eb0d1b9be9f2c0d0a28e05bf8d5792"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2546,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4251,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4339,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4299,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4325,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 1452,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": false,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00025.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type2/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 140844,
+            "sha256": "c88af31b42cfe4b293d695c0602ee32919fab8e972302e18a8f415b3a0bed21f"
+          },
+          ".json": {
+            "bytes": 67139,
+            "sha256": "f3036567efcb7bc66d5dbb8c2f02a813aeca599baaf7505de84aa7c7efb6c971"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2720,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4224,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4499,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4416,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4404,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 1379,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": false,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00050.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type2/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 137426,
+            "sha256": "9822a9eda7355e1eec37d096cb3c9072f9ecb4edfec3edddb75b85c17099c178"
+          },
+          ".json": {
+            "bytes": 64642,
+            "sha256": "a20c785e64fcb1fd1a404a0a815777c9f46c7623c2bd787f1e620f030f6d471a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2568,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4402,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4405,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4333,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4456,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 795,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": false,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00075.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type2/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 137403,
+            "sha256": "73c06517dac2ad7d26352f9beee13608db485b3697929c1e5d1d1579fbc1c4e1"
+          },
+          ".json": {
+            "bytes": 65428,
+            "sha256": "1dd84035cd028674544188adbb71244572555ee31d3e0c609f0f958740faf04a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2645,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4358,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4378,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4482,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4624,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 570,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": false,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00100.pdf",
+        "json": "train/India_Bank_Statement_Digital_Type2/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 143038,
+            "sha256": "1db4de0ff30b3886765d6a8c61a3fc982ad34a8f5c7bb59f7bedb48f1b2e0953"
+          },
+          ".json": {
+            "bytes": 68608,
+            "sha256": "d9f826ead7df151d88a122b90925716fe1a7febc06653e37b2991228525ec5ce"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 2677,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 4348,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 4174,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 4323,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 4400,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 1956,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {
+          "opening_balance": false,
+          "closing_balance": true
+        }
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00001.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type1/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 6546361,
+            "sha256": "a9c6d7cca832bc899338c8155d5959aaa6b3467f1909fdc3cfb9d9357d5cf74d"
+          },
+          ".json": {
+            "bytes": 52412,
+            "sha256": "9855f814e9e2c8bd1821b022598b804e455b3e701b99de6112c04c2872633fa2"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00025.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type1/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 5597163,
+            "sha256": "fa4535380a59f1a1a4f09c2f0fc7e64c11b9e34f3047ba31e56627e0aecacc82"
+          },
+          ".json": {
+            "bytes": 50609,
+            "sha256": "5024c3cf32f5a063016d6ba8478687202cef3342feb1aa88759412bf19fa7239"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00050.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type1/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 7092561,
+            "sha256": "c12cdaa2c4eed10ef91ee55d8e53baa2aa847fea7acf9ec02a46f58d05998085"
+          },
+          ".json": {
+            "bytes": 52631,
+            "sha256": "002ac4fd1b42aa2095be60bb2cee39564e79d1f973d2fa640dfe0eba779548d0"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00075.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type1/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 5942327,
+            "sha256": "3b4ec54457c732f375e5141976b1b42ee99e85e4bc6ad57dc1425ebef88358d3"
+          },
+          ".json": {
+            "bytes": 54568,
+            "sha256": "63d6b8e93ab74ae7ee4836ac556f3ee7977480d45e834486b452d7bf9fc0ca7d"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00100.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type1/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 6883000,
+            "sha256": "467f41fc54c3ab3c6b324e3d0b9bb124a7e7e4427ba87b512d81292e2c1ff51a"
+          },
+          ".json": {
+            "bytes": 52489,
+            "sha256": "f65eed07b38a9f4dbab1cb8841c0bec1d9635af0770f227005f923f567c0c24a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].credit",
+          "transactions[].date",
+          "transactions[].debit",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00001.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type2/00001.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 6342066,
+            "sha256": "96ae3335ba6dcf282ef2e260dfa1662cdb80fdc45a002c2fd9fe702fad3f4cb0"
+          },
+          ".json": {
+            "bytes": 66502,
+            "sha256": "b9cf476ccc27e9c13a801cdcb8d1f40c47eb0d1b9be9f2c0d0a28e05bf8d5792"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00025.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type2/00025.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 6500969,
+            "sha256": "82e69502504343da144f2fe750c1d61480fc1de85066b70342367c738cd757c3"
+          },
+          ".json": {
+            "bytes": 67139,
+            "sha256": "f3036567efcb7bc66d5dbb8c2f02a813aeca599baaf7505de84aa7c7efb6c971"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00050.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type2/00050.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 6268736,
+            "sha256": "8d1fac6a5243a966343ab6f48f5723e4eb7eadcb01c73efe910c653c9b8165e7"
+          },
+          ".json": {
+            "bytes": 64642,
+            "sha256": "a20c785e64fcb1fd1a404a0a815777c9f46c7623c2bd787f1e620f030f6d471a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00075.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type2/00075.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 5547646,
+            "sha256": "7844b1194f55bcc63435000e30aa09c8d6442b6f9cb6201b806dcce0883f433d"
+          },
+          ".json": {
+            "bytes": 65428,
+            "sha256": "1dd84035cd028674544188adbb71244572555ee31d3e0c609f0f958740faf04a"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00100.pdf",
+        "json": "train/India_Bank_Statement_Scanned_Type2/00100.json",
+        "assets": {
+          ".pdf": {
+            "bytes": 8093513,
+            "sha256": "c691dae9e7e0aea9047b2318c52797f14dbe588eb55bb4751e1724f9afa79c55"
+          },
+          ".json": {
+            "bytes": 68608,
+            "sha256": "d9f826ead7df151d88a122b90925716fe1a7febc06653e37b2991228525ec5ce"
+          }
+        },
+        "issues": [],
+        "ground_truth_paths": [
+          "account_holder",
+          "account_holder_address",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_code",
+          "branch_name",
+          "branch_phone",
+          "closing_balance",
+          "currency",
+          "customer_id",
+          "end_date",
+          "ifsc_code",
+          "interest_rate",
+          "micr_code",
+          "opening_balance",
+          "start_date",
+          "statement_date",
+          "transactions[].available_balance",
+          "transactions[].branch_code",
+          "transactions[].cheque_no",
+          "transactions[].cr_dr",
+          "transactions[].date",
+          "transactions[].description",
+          "transactions[].failed",
+          "transactions[].transaction_amount",
+          "transactions[].transaction_id",
+          "transactions[].txn_posted_date",
+          "transactions[].value_date"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 2,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 3,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 4,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 5,
+            "native_chars": 0,
+            "has_images": true
+          },
+          {
+            "page": 6,
+            "native_chars": 0,
+            "has_images": true
+          }
+        ],
+        "printed_form_markers": [],
+        "visible_number_probes": {}
+      }
+    ],
+    "total_sample_bytes": 67452594,
+    "same_id_digital_scan_comparison": [
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type1/00001.json",
+        "digital": "train/India_Bank_Statement_Digital_Type1/00001.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type1/00025.json",
+        "digital": "train/India_Bank_Statement_Digital_Type1/00025.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type1/00050.json",
+        "digital": "train/India_Bank_Statement_Digital_Type1/00050.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type1/00075.json",
+        "digital": "train/India_Bank_Statement_Digital_Type1/00075.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type1/00100.json",
+        "digital": "train/India_Bank_Statement_Digital_Type1/00100.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type2/00001.json",
+        "digital": "train/India_Bank_Statement_Digital_Type2/00001.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type2/00025.json",
+        "digital": "train/India_Bank_Statement_Digital_Type2/00025.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type2/00050.json",
+        "digital": "train/India_Bank_Statement_Digital_Type2/00050.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type2/00075.json",
+        "digital": "train/India_Bank_Statement_Digital_Type2/00075.json",
+        "annotation_bytes_match": true
+      },
+      {
+        "scanned": "train/India_Bank_Statement_Scanned_Type2/00100.json",
+        "digital": "train/India_Bank_Statement_Digital_Type2/00100.json",
+        "annotation_bytes_match": true
+      }
+    ],
+    "local_probes": [
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type1/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "BANK_STATEMENT",
+        "status": "NATIVE_EXTRACTED",
+        "issues": [
+          "UNCONFIRMED_PERIOD"
+        ],
+        "duration_ms": 1568.19,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": []
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Digital_Type2/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "BANK_STATEMENT",
+        "status": "NATIVE_EXTRACTED",
+        "issues": [
+          "UNCONFIRMED_PERIOD"
+        ],
+        "duration_ms": 1479.43,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": []
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type1/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "UNKNOWN",
+        "status": "OCR_EXTRACTED",
+        "issues": [
+          "UNKNOWN_CLASSIFICATION",
+          "UNCONFIRMED_PERIOD"
+        ],
+        "duration_ms": 45322.64,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": []
+      },
+      {
+        "pdf": "train/India_Bank_Statement_Scanned_Type2/00001.pdf",
+        "provider": "rapidocr/3.10.1 PP-OCRv6-small onnxruntime/1.32.0 CPU",
+        "kind": "UNKNOWN",
+        "status": "OCR_EXTRACTED",
+        "issues": [
+          "UNKNOWN_CLASSIFICATION",
+          "UNCONFIRMED_PERIOD"
+        ],
+        "duration_ms": 42890.71,
+        "page_status": [
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS",
+          "SUCCESS"
+        ],
+        "field_candidates": []
+      }
+    ]
+  }
+]

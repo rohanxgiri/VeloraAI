@@ -243,13 +243,14 @@ class CodexMappingCompatibility(unittest.TestCase):
         record, projection, _, issues = self.project("ROUND-PARITY-D1")
         dropped = {path.rsplit("/", 1)[1] for path, value in projection.items() if value is None}
         self.assertTrue({"EducationCess", "GrossTaxLiability", "NetTaxLiability", "TotTaxPlusIntrstPay"} <= dropped)
-        self.assertIn("fractional_official_values", {f["id"] for f in record["validation"]["findings"]})
+        self.assertIn(("fractional_official_values", "REVIEW"),
+                      {(f["id"], f["severity"]) for f in record["validation"]["findings"]})
         self.assertEqual(projection["/ITR/ITR1/TaxPaid/BalTaxPayable"], 0)  # utility rounding would give 10
 
-    def test_d2_profit_above_turnover_is_blocked_by_the_return_layer(self):
-        record, _, document, _ = self.project("44AD-06", profit_at_6_percent="1500000", profit_at_8_percent="0")
-        self.assertIn(("presumptive_profit_over_receipts", "BLOCKING"),
-                      {(f["id"], f["severity"]) for f in record["validation"]["findings"]})
+    def test_d2_rule_agrees_with_the_upstream_computation_gate(self):
+        with self.assertRaisesRegex(ValueError, "PROFIT_EXCEEDS_RECEIPTS"):
+            self.project("44AD-06", profit_at_6_percent="1500000", profit_at_8_percent="0")
+        document = mutate(itr4_44ad01(), "ITR/ITR4/ScheduleBP/PersumptiveInc44AD/TotPersumptiveInc44AD", 31000000)
         self.assertIn("FAIL", statuses(document)["ITR4-VR8"])
 
 

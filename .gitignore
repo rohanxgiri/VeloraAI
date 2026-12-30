@@ -5,8 +5,13 @@
 __pycache__/
 *.py[cod]
 .env
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+.pnpm-store/
 
-# Added by the independent M4 QA branch (superset of the main tree's list above)
+# Python tooling and build output
 *$py.class
 .pytest_cache/
 .mypy_cache/
